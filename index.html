@@ -281,7 +281,7 @@
         </button>
         <div>
           <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Tambah Pekerjaan</h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant">Catat isu baru &amp; dokumen pendukung</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Catat isu baru &amp; tag PIC</p>
         </div>
       </div>
       <span id="new-issue-code" class="shrink-0 whitespace-nowrap inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-mono text-mono-sm tabular-nums">ISU-110</span>
@@ -300,21 +300,30 @@
             <input id="input-title" type="text" required placeholder="Contoh: Pemeliharaan Panel Lantai 2" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
           </label>
 
+          <!-- Multi-PIC Tagger (Create) -->
           <div class="flex flex-col gap-gutter-sm">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface">PIC (Penanggung Jawab)</span>
-              <input id="input-pic" type="text" required placeholder="Ketik atau pilih nama PIC" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </label>
-            <div id="pic-chips" class="flex flex-wrap items-center gap-gutter-xs">
-              <button type="button" data-pic="EKO LUDVY ZEDNIAWAN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">EKO LUDVY ZEDNIAWAN</button>
-              <button type="button" data-pic="HAMKA ARDA" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">HAMKA ARDA</button>
-              <button type="button" data-pic="SARIPUDIN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">SARIPUDIN</button>
-              <button type="button" data-pic="HARLY IKMA SEPTIAN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">HARLY IKMA SEPTIAN</button>
-              <button type="button" data-pic="PRIA SUPRIYADI" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">PRIA SUPRIYADI</button>
-              <button type="button" data-pic="IRFAN INDRIYANTO" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">IRFAN INDRIYANTO</button>
-              <button type="button" data-pic="EDWIN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">EDWIN</button>
-              <button type="button" data-pic="Azzamul" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">Azzamul</button>
-              <button type="button" data-pic="FAIZ" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">FAIZ</button>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface">Tag PIC (Bisa lebih dari 1)</span>
+              <span id="create-pic-count" class="font-mono text-mono-sm text-light-on-surface-variant">0 dipilih</span>
+            </div>
+
+            <!-- Selected Tags Box -->
+            <div id="create-selected-pics" class="min-h-[42px] flex flex-wrap items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Belum ada PIC dipilih</span>
+            </div>
+
+            <!-- Manual Input + Add Button -->
+            <div class="flex items-center gap-gutter-xs">
+              <input id="input-pic-custom" type="text" placeholder="Ketik nama PIC lain lalu klik +" class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="btn-add-create-pic" type="button" aria-label="Tambah tag PIC" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high whitespace-nowrap">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+              </button>
+            </div>
+
+            <!-- Quick Pick Chips (Toggle) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Ketuk untuk pilih / lepas PIC:</span>
+              <div id="create-pic-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
             </div>
           </div>
 
@@ -351,7 +360,7 @@
         <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
           <header class="flex items-center justify-between gap-gutter-sm">
             <h2 class="font-headline text-title-md text-light-on-surface">Dokumen Pendukung</h2>
-            <span class="font-body text-body-sm text-light-on-surface-variant">Opsional (maks 10MB/file)</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Opsional</span>
           </header>
           <label class="flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xl rounded-md border border-dashed border-light-outline bg-light-surface-container-low text-light-primary cursor-pointer hover:bg-light-surface-container text-center">
             <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">cloud_upload</span>
@@ -394,21 +403,31 @@
           <input id="field-title" type="text" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
         </label>
 
-        <div class="grid grid-cols-2 gap-gutter-md">
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">PIC</span>
-            <input id="field-pic" type="text" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </label>
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">Status</span>
-            <select id="field-status" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <option value="Pending">Pending</option>
-              <option value="Berjalan">Berjalan</option>
-              <option value="Akan Berjalan">Akan Berjalan</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-          </label>
+        <!-- Multi-PIC Tagger (Edit Drawer) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface">Tag PIC (Bisa lebih dari 1)</span>
+            <span id="edit-pic-count" class="font-mono text-mono-sm text-light-on-surface-variant">0 dipilih</span>
+          </div>
+          <div id="edit-selected-pics" class="min-h-[42px] flex flex-wrap items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant"></div>
+          <div class="flex items-center gap-gutter-xs">
+            <input id="field-pic-custom" type="text" placeholder="Ketik nama PIC lain lalu klik +" class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button id="btn-add-edit-pic" type="button" aria-label="Tambah tag PIC" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+            </button>
+          </div>
+          <div id="edit-pic-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
         </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Status</span>
+          <select id="field-status" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="Pending">Pending</option>
+            <option value="Berjalan">Berjalan</option>
+            <option value="Akan Berjalan">Akan Berjalan</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </label>
 
         <div class="grid grid-cols-2 gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
@@ -454,14 +473,29 @@
       // =========================================================
       var SUPABASE_URL = 'https://rmuqbmuifujicvnojkmj.supabase.co';
       var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJtdXFibXVpZnVqaWN2bm9qa21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNzU5OTksImV4cCI6MjExMzY1MTk5OX0.cjEARhGbRkBrwH6sahkuNoVb18IwuTM11KO0s9s3WQw';
+      
+      // Otomatis bersihkan /rest/v1 atau / di akhir jika terbawa saat copy-paste
+      var CLEAN_URL = SUPABASE_URL.trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
 
       var db = null;
-      if (SUPABASE_URL.indexOf('GANTI_') === -1 && SUPABASE_KEY.indexOf('GANTI_') === -1) {
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      if (CLEAN_URL.indexOf('GANTI_') === -1 && SUPABASE_KEY.indexOf('GANTI_') === -1) {
+        db = window.supabase.createClient(CLEAN_URL, SUPABASE_KEY.trim());
       }
 
       var SESSION_KEY = 'kerjatrack_session_v2';
       var STATUS_ORDER = ['Pending', 'Berjalan', 'Akan Berjalan', 'Selesai'];
+
+      var knownPics = [
+        'EKO LUDVY ZEDNIAWAN',
+        'HAMKA ARDA',
+        'SARIPUDIN',
+        'HARLY IKMA SEPTIAN',
+        'PRIA SUPRIYADI',
+        'IRFAN INDRIYANTO',
+        'EDWIN',
+        'Azzamul',
+        'FAIZ'
+      ];
 
       var tasks = [];
       var session = loadSession();
@@ -470,10 +504,12 @@
       var loginRole = 'admin';
       var realtimeChannel = null;
 
-      // Penyimpanan sementara file yang sedang diedit / dibuat
-      var editingDocs = [];        // array of { name, url, path }
-      var pendingEditFiles = [];   // array of File object
-      var pendingCreateFiles = []; // array of File object
+      // State Multi-PIC & File
+      var createSelectedPics = [];
+      var editSelectedPics = [];
+      var editingDocs = [];
+      var pendingEditFiles = [];
+      var pendingCreateFiles = [];
 
       function loadSession() {
         try {
@@ -517,6 +553,48 @@
         return { name: d.name || 'Dokumen', url: d.url || '', path: d.path || '' };
       }
 
+      // Parse & Format Multi-PIC (dipisah koma)
+      function parsePics(picStr) {
+        if (!picStr) return [];
+        var seen = {};
+        var result = [];
+        String(picStr).split(',').forEach(function (part) {
+          var clean = part.trim();
+          var key = clean.toLowerCase();
+          if (clean && !seen[key]) {
+            seen[key] = true;
+            result.push(clean);
+          }
+        });
+        return result;
+      }
+
+      function formatPics(arr) {
+        return (arr || []).join(', ');
+      }
+
+      function hasPic(arr, name) {
+        var target = String(name || '').trim().toLowerCase();
+        return arr.some(function (item) { return item.toLowerCase() === target; });
+      }
+
+      function addPicUnique(arr, name) {
+        var clean = String(name || '').trim().replace(/,/g, '');
+        if (!clean || hasPic(arr, clean)) return false;
+        arr.push(clean);
+        return true;
+      }
+
+      function togglePicInArray(arr, name) {
+        var target = String(name || '').trim().toLowerCase();
+        var idx = -1;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i].toLowerCase() === target) { idx = i; break; }
+        }
+        if (idx !== -1) arr.splice(idx, 1);
+        else arr.push(name.trim());
+      }
+
       function nextIssueId() {
         var maxNum = 100;
         tasks.forEach(function (t) {
@@ -524,6 +602,26 @@
           if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
         });
         return 'ISU-' + (maxNum + 1);
+      }
+
+      async function loadPicDirectory() {
+        if (!db) return;
+        try {
+          var res = await db.from('app_users').select('username, jabatan, role').eq('role', 'user');
+          if (!res.error && Array.isArray(res.data) && res.data.length > 0) {
+            knownPics = res.data.map(function (u) { return u.username; });
+            var elSelect = document.getElementById('pic-select');
+            var prev = elSelect.value;
+            elSelect.innerHTML = '';
+            res.data.forEach(function (u) {
+              var opt = document.createElement('option');
+              opt.value = u.username;
+              opt.textContent = u.username + (u.jabatan ? ' — ' + u.jabatan : '');
+              elSelect.appendChild(opt);
+            });
+            if (prev) elSelect.value = prev;
+          }
+        } catch (e) {}
       }
 
       async function uploadFilesToSupabase(issueId, files) {
@@ -542,6 +640,49 @@
           });
         }
         return uploaded;
+      }
+
+      // Reusable Multi-PIC UI Renderer
+      function renderPicSelector(selectedArr, boxEl, countEl, chipsEl) {
+        countEl.textContent = selectedArr.length + ' dipilih';
+        boxEl.innerHTML = '';
+
+        if (selectedArr.length === 0) {
+          boxEl.innerHTML = '<span class="font-body text-body-sm text-light-on-surface-variant">Belum ada PIC dipilih</span>';
+        } else {
+          selectedArr.forEach(function (name, idx) {
+            var tag = document.createElement('span');
+            tag.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+            tag.innerHTML =
+              '<span>' + escapeHtml(name) + '</span>' +
+              '<button type="button" aria-label="Hapus PIC ' + escapeHtml(name) + '" class="inline-flex items-center justify-center rounded-full hover:opacity-80">' +
+                '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>' +
+              '</button>';
+            tag.querySelector('button').addEventListener('click', function () {
+              selectedArr.splice(idx, 1);
+              renderPicSelector(selectedArr, boxEl, countEl, chipsEl);
+            });
+            boxEl.appendChild(tag);
+          });
+        }
+
+        chipsEl.innerHTML = '';
+        knownPics.forEach(function (picName) {
+          var isSelected = hasPic(selectedArr, picName);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full border font-label text-label-sm transition-colors duration-state-change ease-state-change ' +
+            (isSelected
+              ? 'bg-status-progress-bg text-status-progress border-light-primary'
+              : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container');
+          btn.innerHTML = (isSelected ? '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>' : '') +
+            '<span>' + escapeHtml(picName) + '</span>';
+          btn.addEventListener('click', function () {
+            togglePicInArray(selectedArr, picName);
+            renderPicSelector(selectedArr, boxEl, countEl, chipsEl);
+          });
+          chipsEl.appendChild(btn);
+        });
       }
 
       // Views
@@ -667,10 +808,12 @@
         var res = await db.from('tasks').select('*').order('created_at', { ascending: false });
         if (!res.error && Array.isArray(res.data)) {
           tasks = res.data.map(function (r) {
+            var picList = parsePics(r.pic);
             return {
               id: r.id,
               title: r.title,
-              pic: r.pic,
+              pic: formatPics(picList),
+              pics: picList,
               status: r.status,
               issueDate: r.issue_date || '',
               dueDate: r.due_date || '',
@@ -701,13 +844,14 @@
         elPicScopeBar.hidden = !isPic;
         elPicOnlyCheckbox.checked = isPic;
         showView('list');
+        loadPicDirectory();
         fetchTasks();
         setupRealtime();
       }
 
       function getScopedTasks() {
         if (session && session.role === 'user' && elPicOnlyCheckbox.checked) {
-          return tasks.filter(function (t) { return t.pic.toLowerCase() === session.name.toLowerCase(); });
+          return tasks.filter(function (t) { return hasPic(t.pics, session.name); });
         }
         return tasks;
       }
@@ -743,14 +887,22 @@
             ? '<span class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span><span class="tabular-nums">' + task.docs.length + '</span></span>'
             : '';
 
+          var picIcon = task.pics.length > 1 ? 'group' : 'person';
+          var picTagsHtml = task.pics.map(function (p) {
+            return '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(p) + '</span>';
+          }).join('');
+
           card.innerHTML =
             '<header class="flex items-start justify-between gap-gutter-sm">' +
               '<h3 class="font-headline text-title-md text-light-on-surface text-balance">' + escapeHtml(task.title) + '</h3>' +
-              '<button type="button" data-action="cycle-status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap ' + statusClasses(task.status) + '">' + escapeHtml(task.status) + '</button>' +
+              '<button type="button" data-action="cycle-status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ' + statusClasses(task.status) + '">' + escapeHtml(task.status) + '</button>' +
             '</header>' +
-            '<div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant">' +
-              '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span><span class="font-body text-body-sm">' + escapeHtml(task.pic) + '</span></div>' +
-              '<div class="flex items-center gap-gutter-md">' + docBadge +
+            '<div class="flex items-start justify-between gap-gutter-sm text-light-on-surface-variant">' +
+              '<div class="flex items-start gap-gutter-xs min-w-0">' +
+                '<span class="material-symbols-outlined text-body-md mt-0.5 shrink-0" aria-hidden="true">' + picIcon + '</span>' +
+                '<div class="flex flex-wrap items-center gap-1">' + picTagsHtml + '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-md shrink-0">' + docBadge +
                 '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md" aria-hidden="true">event</span><span class="font-mono text-mono-sm tabular-nums">' + escapeHtml(formatShortDate(task.dueDate || task.issueDate)) + '</span></div>' +
               '</div>' +
             '</div>';
@@ -797,13 +949,12 @@
       });
 
       // =========================================================
-      // DETAIL DRAWER
+      // DETAIL DRAWER (MULTI-PIC)
       // =========================================================
       var elBackdrop = document.getElementById('detail-backdrop');
       var elDrawerEyebrow = document.getElementById('drawer-eyebrow');
       var elFieldId = document.getElementById('field-id');
       var elFieldTitle = document.getElementById('field-title');
-      var elFieldPic = document.getElementById('field-pic');
       var elFieldStatus = document.getElementById('field-status');
       var elFieldIssueDate = document.getElementById('field-issue-date');
       var elFieldDueDate = document.getElementById('field-due-date');
@@ -811,6 +962,24 @@
       var elFieldFiles = document.getElementById('field-files');
       var elFilesList = document.getElementById('attached-files-list');
       var elBtnSubmitDrawer = document.getElementById('btn-submit-drawer');
+
+      var elEditSelectedPics = document.getElementById('edit-selected-pics');
+      var elEditPicCount = document.getElementById('edit-pic-count');
+      var elEditPicChips = document.getElementById('edit-pic-chips');
+      var elFieldPicCustom = document.getElementById('field-pic-custom');
+
+      function addCustomEditPic() {
+        var val = elFieldPicCustom.value.trim();
+        if (val && addPicUnique(editSelectedPics, val)) {
+          renderPicSelector(editSelectedPics, elEditSelectedPics, elEditPicCount, elEditPicChips);
+        }
+        elFieldPicCustom.value = '';
+      }
+
+      document.getElementById('btn-add-edit-pic').addEventListener('click', addCustomEditPic);
+      elFieldPicCustom.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); addCustomEditPic(); }
+      });
 
       function renderDrawerFiles() {
         elFilesList.innerHTML = '';
@@ -848,7 +1017,9 @@
         elDrawerEyebrow.textContent = task.id;
         elFieldId.value = task.id;
         elFieldTitle.value = task.title;
-        elFieldPic.value = task.pic;
+        editSelectedPics = (task.pics || parsePics(task.pic)).slice();
+        elFieldPicCustom.value = '';
+        renderPicSelector(editSelectedPics, elEditSelectedPics, elEditPicCount, elEditPicChips);
         elFieldStatus.value = task.status;
         elFieldIssueDate.value = task.issueDate || '';
         elFieldDueDate.value = task.dueDate || '';
@@ -880,6 +1051,12 @@
 
       document.getElementById('task-form').addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (elFieldPicCustom.value.trim()) addCustomEditPic();
+        if (editSelectedPics.length === 0) {
+          alert('Pilih minimal 1 PIC untuk pekerjaan ini.');
+          elFieldPicCustom.focus();
+          return;
+        }
         var id = elFieldId.value;
         elBtnSubmitDrawer.disabled = true;
         elBtnSubmitDrawer.textContent = 'Menyimpan...';
@@ -888,7 +1065,7 @@
           var allDocs = editingDocs.concat(uploaded);
           var res = await db.from('tasks').update({
             title: elFieldTitle.value.trim(),
-            pic: elFieldPic.value.trim(),
+            pic: formatPics(editSelectedPics),
             status: elFieldStatus.value,
             issue_date: elFieldIssueDate.value,
             due_date: elFieldDueDate.value,
@@ -907,12 +1084,11 @@
       });
 
       // =========================================================
-      // CREATE VIEW
+      // CREATE VIEW (MULTI-PIC)
       // =========================================================
       var elCreateForm = document.getElementById('create-task-form');
       var elNewCode = document.getElementById('new-issue-code');
       var elInputTitle = document.getElementById('input-title');
-      var elInputPic = document.getElementById('input-pic');
       var elInputStatus = document.getElementById('input-status');
       var elInputIssueDate = document.getElementById('input-issue-date');
       var elInputDueDate = document.getElementById('input-due-date');
@@ -920,6 +1096,24 @@
       var elInputFiles = document.getElementById('input-files');
       var elUploadList = document.getElementById('upload-list');
       var elBtnSubmitCreate = document.getElementById('btn-submit-create');
+
+      var elCreateSelectedPics = document.getElementById('create-selected-pics');
+      var elCreatePicCount = document.getElementById('create-pic-count');
+      var elCreatePicChips = document.getElementById('create-pic-chips');
+      var elInputPicCustom = document.getElementById('input-pic-custom');
+
+      function addCustomCreatePic() {
+        var val = elInputPicCustom.value.trim();
+        if (val && addPicUnique(createSelectedPics, val)) {
+          renderPicSelector(createSelectedPics, elCreateSelectedPics, elCreatePicCount, elCreatePicChips);
+        }
+        elInputPicCustom.value = '';
+      }
+
+      document.getElementById('btn-add-create-pic').addEventListener('click', addCustomCreatePic);
+      elInputPicCustom.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); addCustomCreatePic(); }
+      });
 
       function styleCreateStatus(chosen) {
         elInputStatus.value = chosen;
@@ -952,7 +1146,9 @@
         elCreateForm.reset();
         elNewCode.textContent = nextIssueId();
         elInputIssueDate.value = todayISO();
-        elInputPic.value = (session && session.role === 'user') ? session.name : '';
+        createSelectedPics = (session && session.role === 'user') ? [session.name] : [];
+        elInputPicCustom.value = '';
+        renderPicSelector(createSelectedPics, elCreateSelectedPics, elCreatePicCount, elCreatePicChips);
         styleCreateStatus('Pending');
         pendingCreateFiles = [];
         renderCreateFiles();
@@ -963,16 +1159,6 @@
       document.getElementById('btn-back-to-list').addEventListener('click', enterList);
       document.getElementById('btn-cancel-create').addEventListener('click', enterList);
 
-      document.getElementById('pic-chips').addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-pic]');
-        if (btn) elInputPic.value = btn.getAttribute('data-pic');
-      });
-
-      document.getElementById('status-selector').addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-status]');
-        if (btn) styleCreateStatus(btn.getAttribute('data-status'));
-      });
-
       elInputFiles.addEventListener('change', function (e) {
         Array.prototype.slice.call(e.target.files || []).forEach(function (f) { pendingCreateFiles.push(f); });
         renderCreateFiles();
@@ -980,6 +1166,13 @@
 
       elCreateForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (elInputPicCustom.value.trim()) addCustomCreatePic();
+        if (createSelectedPics.length === 0) {
+          alert('Pilih minimal 1 PIC untuk pekerjaan ini.');
+          elInputPicCustom.focus();
+          return;
+        }
+
         var issueId = nextIssueId();
         elBtnSubmitCreate.disabled = true;
         elBtnSubmitCreate.innerHTML = '<span>Mengunggah &amp; Menyimpan...</span>';
@@ -989,7 +1182,7 @@
           var res = await db.from('tasks').insert([{
             id: issueId,
             title: elInputTitle.value.trim(),
-            pic: elInputPic.value.trim(),
+            pic: formatPics(createSelectedPics),
             status: elInputStatus.value,
             issue_date: elInputIssueDate.value,
             due_date: elInputDueDate.value,
@@ -1007,6 +1200,7 @@
       });
 
       // Init
+      loadPicDirectory();
       if (session && db) enterList();
       else showView('login');
     })();

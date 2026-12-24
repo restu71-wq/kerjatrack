@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KerjaTrack — Monitoring Pekerjaan &amp; Progress</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'status-pending': '#904D00',
+            'status-pending-bg': '#FFEDE3',
+            'status-progress': '#004528',
+            'status-progress-bg': '#AEF2C5',
+            'status-upcoming': '#2B5973',
+            'status-upcoming-bg': '#E0EFF5',
+            'status-done': '#296A47',
+            'status-done-bg': '#C1FFD5',
+            'light-primary': '#004528',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1B5E3C',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#904D00',
+            'light-on-secondary': '#FFFFFF',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-surface': '#F8FAF5',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F4EF',
+            'light-surface-container': '#ECEFE9',
+            'light-surface-container-high': '#E6E9E4',
+            'light-on-surface': '#191C19',
+            'light-on-surface-variant': '#404942',
+            'light-outline': '#707971',
+            'light-outline-variant': '#BFC9C0',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '20px',
+            'section': '24px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'headline': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: { 'state-change': '120ms' },
+          transitionTimingFunction: { 'state-change': 'ease-out' },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- VIEW 1: MASUK -->
+  <section id="view-login" class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-center px-page-margin py-section bg-light-surface">
+    <header class="flex flex-col items-center text-center gap-gutter-sm mb-section">
+      <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">checklist</span>
+      </span>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface">KerjaTrack</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Masuk untuk memantau progres dan daftar pekerjaan tim secara real-time</p>
+      </div>
+    </header>
+
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Pilih Peran</span>
+        <div role="tablist" aria-label="Peran pengguna" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" role="tab" id="tab-admin" data-role="admin" aria-selected="true" class="px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ease-state-change">
+            Admin (Monitoring)
+          </button>
+          <button type="button" role="tab" id="tab-user" data-role="user" aria-selected="false" class="px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-sm whitespace-nowrap hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            User (PIC)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <span id="role-note-icon" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+        <p id="role-note-text" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Akses penuh untuk memantau seluruh pekerjaan, PIC, dan dokumen pendukung.</p>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-gutter-md">
+        <div id="admin-fields" class="flex flex-col gap-gutter-xs">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Nama Admin</span>
+            <input id="admin-username" type="text" value="ROBBUNALLAH RESTU ADHININGTYAS" placeholder="Admin utama" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <div id="user-fields" hidden class="flex flex-col gap-gutter-xs">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Nama User (PIC)</span>
+            <select id="pic-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="EKO LUDVY ZEDNIAWAN">EKO LUDVY ZEDNIAWAN — GL Purchasing</option>
+              <option value="HAMKA ARDA">HAMKA ARDA — GL Fuel</option>
+              <option value="SARIPUDIN">SARIPUDIN — GL Fuel</option>
+              <option value="HARLY IKMA SEPTIAN">HARLY IKMA SEPTIAN — GL Inventory</option>
+              <option value="PRIA SUPRIYADI">PRIA SUPRIYADI — GL Inventory</option>
+              <option value="IRFAN INDRIYANTO">IRFAN INDRIYANTO — GL FA</option>
+              <option value="EDWIN">EDWIN — GL Koppa</option>
+              <option value="Azzamul">Azzamul — SCM Processor</option>
+              <option value="FAIZ">FAIZ — SCM Processor</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="login-password" class="font-label text-label-sm text-light-on-surface">Kata Sandi</label>
+            <button type="button" id="btn-forgot" class="font-label text-label-sm text-light-primary hover:underline">Lupa sandi?</button>
+          </div>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-gutter-md pr-10 py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button id="btn-toggle-password" type="button" aria-label="Tampilkan kata sandi" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-on-surface">
+              <span id="eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-feedback" hidden role="status" class="px-gutter-md py-gutter-sm rounded-md bg-light-error-container text-light-on-error-container">
+          <p id="auth-feedback-text" class="font-body text-body-sm"></p>
+        </div>
+
+        <button id="btn-login-submit" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span>Masuk ke KerjaTrack</span>
+        </button>
+      </form>
+    </div>
+
+    <footer class="mt-gutter-lg text-center">
+      <p class="font-body text-body-sm text-light-on-surface-variant">
+        Nama user PIC baru? Hubungi Admin Monitoring untuk mendaftarkan akun.
+      </p>
+    </footer>
+  </section>
+
+  <!-- VIEW 2: DAFTAR PEKERJAAN & PROGRESS -->
+  <section id="view-list" hidden class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface pb-section">
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+        </span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">KerjaTrack</h1>
+            <span id="realtime-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-progress-bg text-status-progress font-mono text-[10px]">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-progress"></span>
+              <span id="realtime-text">Live</span>
+            </span>
+          </div>
+          <p id="session-label" class="font-body text-body-sm text-light-on-surface-variant truncate">Monitoring pekerjaan &amp; progres</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="btn-open-add-header" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+          <span>Tambah</span>
+        </button>
+        <button id="btn-logout" type="button" aria-label="Keluar dari sesi" title="Keluar" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-xl flex flex-col gap-gutter-lg">
+      <section aria-label="Ringkasan Fokus Hari Ini">
+        <article class="bg-light-primary-container text-light-on-primary-container rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-wider opacity-90">Fokus Hari Ini</span>
+            <span class="material-symbols-outlined text-title-md opacity-90" aria-hidden="true">track_changes</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p id="hero-pending-count" class="font-headline text-display-lg-mobile tabular-nums">0 Pending</p>
+            <span id="hero-total-count" class="font-mono text-mono-sm tabular-nums opacity-90">0 total isu</span>
+          </div>
+          <p id="hero-breakdown" class="font-body text-body-sm opacity-90">0 berjalan · 0 akan berjalan · 0 selesai</p>
+        </article>
+      </section>
+
+      <section aria-label="Pencarian pekerjaan">
+        <label class="relative flex items-center">
+          <span class="sr-only">Cari proyek, isu, atau PIC</span>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="Cari proyek, isu, atau PIC..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+      </section>
+
+      <section aria-label="Filter status pekerjaan" class="flex flex-col gap-gutter-sm">
+        <div id="status-tablist" role="tablist" aria-label="Filter status pekerjaan" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button role="tab" data-filter="Semua" aria-selected="true" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">Semua</button>
+          <button role="tab" data-filter="Pending" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Pending</button>
+          <button role="tab" data-filter="Berjalan" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Berjalan</button>
+          <button role="tab" data-filter="Akan Berjalan" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Akan Berjalan</button>
+          <button role="tab" data-filter="Selesai" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Selesai</button>
+        </div>
+
+        <div id="pic-scope-bar" hidden class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Tampilkan hanya tugas saya</span>
+          <input id="pic-only-checkbox" type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface">Daftar Pekerjaan</h2>
+        <span id="visible-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Memuat...</span>
+      </div>
+
+      <section id="task-list" aria-label="Daftar item pekerjaan" class="flex flex-col gap-gutter-lg"></section>
+
+      <section id="empty-state" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">assignment_turned_in</span>
+        <p class="font-headline text-title-md text-light-on-surface">Belum ada pekerjaan di filter ini</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Ubah kata kunci pencarian atau tambah pekerjaan baru untuk mulai memantau progres.</p>
+      </section>
+    </main>
+  </section>
+
+  <!-- VIEW 3: FORM TAMBAH PEKERJAAN BARU -->
+  <section id="view-create" hidden class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface pb-section">
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button id="btn-back-to-list" type="button" aria-label="Kembali ke daftar pekerjaan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Tambah Pekerjaan</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Catat isu baru &amp; dokumen pendukung</p>
+        </div>
+      </div>
+      <span id="new-issue-code" class="shrink-0 whitespace-nowrap inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-mono text-mono-sm tabular-nums">ISU-110</span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-xl flex flex-col gap-gutter-lg">
+      <form id="create-task-form" class="flex flex-col gap-gutter-lg">
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface">Informasi Pekerjaan</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Wajib diisi</span>
+          </header>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Nama Proyek / Isu</span>
+            <input id="input-title" type="text" required placeholder="Contoh: Pemeliharaan Panel Lantai 2" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">PIC (Penanggung Jawab)</span>
+              <input id="input-pic" type="text" required placeholder="Ketik atau pilih nama PIC" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <div id="pic-chips" class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-pic="EKO LUDVY ZEDNIAWAN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">EKO LUDVY ZEDNIAWAN</button>
+              <button type="button" data-pic="HAMKA ARDA" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">HAMKA ARDA</button>
+              <button type="button" data-pic="SARIPUDIN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">SARIPUDIN</button>
+              <button type="button" data-pic="HARLY IKMA SEPTIAN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">HARLY IKMA SEPTIAN</button>
+              <button type="button" data-pic="PRIA SUPRIYADI" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">PRIA SUPRIYADI</button>
+              <button type="button" data-pic="IRFAN INDRIYANTO" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">IRFAN INDRIYANTO</button>
+              <button type="button" data-pic="EDWIN" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">EDWIN</button>
+              <button type="button" data-pic="Azzamul" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">Azzamul</button>
+              <button type="button" data-pic="FAIZ" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">FAIZ</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Status Awal</span>
+            <input type="hidden" id="input-status" value="Pending">
+            <div id="status-selector" role="radiogroup" class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" role="radio" aria-checked="true" data-status="Pending" class="flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-status-pending-bg text-status-pending border border-light-primary font-label text-label-sm">Pending</button>
+              <button type="button" role="radio" aria-checked="false" data-status="Berjalan" class="flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Berjalan</button>
+              <button type="button" role="radio" aria-checked="false" data-status="Akan Berjalan" class="flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Akan Berjalan</button>
+              <button type="button" role="radio" aria-checked="false" data-status="Selesai" class="flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Selesai</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-light-on-surface">Jadwal &amp; Keterangan</h2>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Tanggal Isu</span>
+              <input id="input-issue-date" type="date" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Tanggal Selesai</span>
+              <input id="input-due-date" type="date" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Keterangan</span>
+            <textarea id="input-notes" rows="3" placeholder="Catat konteks pekerjaan, kendala awal, atau target capaian..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          </label>
+        </section>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface">Dokumen Pendukung</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Opsional (maks 10MB/file)</span>
+          </header>
+          <label class="flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xl rounded-md border border-dashed border-light-outline bg-light-surface-container-low text-light-primary cursor-pointer hover:bg-light-surface-container text-center">
+            <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">cloud_upload</span>
+            <span class="font-label text-label-sm text-light-primary">Pilih dokumen untuk diunggah ke cloud</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">PDF, foto lapangan, atau spreadsheet</span>
+            <input id="input-files" type="file" multiple class="sr-only">
+          </label>
+          <ul id="upload-list" class="flex flex-col gap-gutter-xs"></ul>
+        </section>
+
+        <div class="flex items-center gap-gutter-md pt-gutter-xs">
+          <button id="btn-cancel-create" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">Batal</button>
+          <button id="btn-submit-create" type="submit" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span>Simpan Pekerjaan</span>
+          </button>
+        </div>
+      </form>
+    </main>
+  </section>
+
+  <!-- DRAWER: DETAIL & EDIT -->
+  <div id="detail-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 flex items-end justify-center">
+    <div id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant p-page-margin pb-section max-h-[88vh] overflow-y-auto flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <span id="drawer-eyebrow" class="font-mono text-mono-sm text-light-on-surface-variant">Detail</span>
+          <h2 id="drawer-title" class="font-headline text-headline-lg-mobile text-light-on-surface">Detail &amp; Progres</h2>
+        </div>
+        <button id="btn-close-drawer" type="button" aria-label="Tutup laci detail" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="task-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="field-id">
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Nama Proyek / Isu</span>
+          <input id="field-title" type="text" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">PIC</span>
+            <input id="field-pic" type="text" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Status</span>
+            <select id="field-status" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Pending">Pending</option>
+              <option value="Berjalan">Berjalan</option>
+              <option value="Akan Berjalan">Akan Berjalan</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Tanggal Isu</span>
+            <input id="field-issue-date" type="date" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Tanggal Selesai</span>
+            <input id="field-due-date" type="date" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Keterangan</span>
+          <textarea id="field-notes" rows="3" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        </label>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface">Dokumen Pendukung (klik nama file untuk buka/unduh)</span>
+          <label class="flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md border border-dashed border-light-outline bg-light-surface-container-low text-light-primary cursor-pointer hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-sm">Unggah Dokumen Baru</span>
+            <input id="field-files" type="file" multiple class="sr-only">
+          </label>
+          <ul id="attached-files-list" class="flex flex-col gap-gutter-xs"></ul>
+        </div>
+
+        <div class="flex items-center gap-gutter-md pt-gutter-sm">
+          <button id="btn-delete-task" type="button" aria-label="Hapus pekerjaan" class="inline-flex items-center justify-center px-gutter-md py-gutter-md rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          </button>
+          <button id="btn-cancel-drawer" type="button" class="flex-1 inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">Batal</button>
+          <button id="btn-submit-drawer" type="submit" class="flex-1 inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // =========================================================
+      // KONFIGURASI SUPABASE — GANTI DENGAN MILIK ANDA!
+      // =========================================================
+      var SUPABASE_URL = 'https://rmuqbmuifujicvnojkmj.supabase.co/rest/v1/';
+      var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJtdXFibXVpZnVqaWN2bm9qa21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNzU5OTksImV4cCI6MjExMzY1MTk5OX0.cjEARhGbRkBrwH6sahkuNoVb18IwuTM11KO0s9s3WQw';
+
+      var db = null;
+      if (SUPABASE_URL.indexOf('GANTI_') === -1 && SUPABASE_KEY.indexOf('GANTI_') === -1) {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+
+      var SESSION_KEY = 'kerjatrack_session_v2';
+      var STATUS_ORDER = ['Pending', 'Berjalan', 'Akan Berjalan', 'Selesai'];
+
+      var tasks = [];
+      var session = loadSession();
+      var activeFilter = 'Semua';
+      var searchQuery = '';
+      var loginRole = 'admin';
+      var realtimeChannel = null;
+
+      // Penyimpanan sementara file yang sedang diedit / dibuat
+      var editingDocs = [];        // array of { name, url, path }
+      var pendingEditFiles = [];   // array of File object
+      var pendingCreateFiles = []; // array of File object
+
+      function loadSession() {
+        try {
+          var raw = localStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveSession(s) {
+        try {
+          if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+          else localStorage.removeItem(SESSION_KEY);
+        } catch (e) {}
+      }
+
+      function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return 'Belum ditentukan';
+        var parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        return parts[2] + ' ' + (months[parseInt(parts[1], 10) - 1] || parts[1]) + ' ' + parts[0];
+      }
+
+      function statusClasses(status) {
+        if (status === 'Pending') return 'bg-status-pending-bg text-status-pending';
+        if (status === 'Berjalan') return 'bg-status-progress-bg text-status-progress';
+        if (status === 'Akan Berjalan') return 'bg-status-upcoming-bg text-status-upcoming';
+        return 'bg-status-done-bg text-status-done';
+      }
+
+      function normalizeDoc(d) {
+        if (typeof d === 'string') return { name: d, url: '', path: '' };
+        return { name: d.name || 'Dokumen', url: d.url || '', path: d.path || '' };
+      }
+
+      function nextIssueId() {
+        var maxNum = 100;
+        tasks.forEach(function (t) {
+          var m = /^ISU-(\d+)$/.exec(t.id || '');
+          if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+        });
+        return 'ISU-' + (maxNum + 1);
+      }
+
+      async function uploadFilesToSupabase(issueId, files) {
+        var uploaded = [];
+        for (var i = 0; i < files.length; i++) {
+          var file = files[i];
+          var safeName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          var filePath = issueId + '/' + safeName;
+          var res = await db.storage.from('task-docs').upload(filePath, file);
+          if (res.error) throw res.error;
+          var pub = db.storage.from('task-docs').getPublicUrl(filePath);
+          uploaded.push({
+            name: file.name,
+            url: pub && pub.data ? pub.data.publicUrl : '',
+            path: filePath
+          });
+        }
+        return uploaded;
+      }
+
+      // Views
+      var viewLogin = document.getElementById('view-login');
+      var viewList = document.getElementById('view-list');
+      var viewCreate = document.getElementById('view-create');
+
+      function showView(name) {
+        viewLogin.hidden = name !== 'login';
+        viewList.hidden = name !== 'list';
+        viewCreate.hidden = name !== 'create';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // =========================================================
+      // LOGIN
+      // =========================================================
+      var elTabAdmin = document.getElementById('tab-admin');
+      var elTabUser = document.getElementById('tab-user');
+      var elAdminFields = document.getElementById('admin-fields');
+      var elUserFields = document.getElementById('user-fields');
+      var elRoleNoteText = document.getElementById('role-note-text');
+      var elRoleNoteIcon = document.getElementById('role-note-icon');
+      var elPassword = document.getElementById('login-password');
+      var elEyeIcon = document.getElementById('eye-icon');
+      var elAuthFeedback = document.getElementById('auth-feedback');
+      var elAuthFeedbackText = document.getElementById('auth-feedback-text');
+      var elBtnLogin = document.getElementById('btn-login-submit');
+
+      function showLoginError(msg) {
+        elAuthFeedback.hidden = false;
+        elAuthFeedbackText.textContent = msg;
+      }
+
+      function setLoginRole(role) {
+        loginRole = role;
+        var isAdmin = role === 'admin';
+        elTabAdmin.setAttribute('aria-selected', isAdmin ? 'true' : 'false');
+        elTabUser.setAttribute('aria-selected', !isAdmin ? 'true' : 'false');
+        elTabAdmin.className = 'px-gutter-md py-gutter-sm rounded-full font-label text-label-sm whitespace-nowrap ' +
+          (isAdmin ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container');
+        elTabUser.className = 'px-gutter-md py-gutter-sm rounded-full font-label text-label-sm whitespace-nowrap ' +
+          (!isAdmin ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container');
+        elAdminFields.hidden = !isAdmin;
+        elUserFields.hidden = isAdmin;
+        elRoleNoteIcon.textContent = isAdmin ? 'admin_panel_settings' : 'badge';
+        elRoleNoteText.textContent = isAdmin
+          ? 'Akses penuh untuk memantau seluruh pekerjaan, PIC, dan dokumen pendukung.'
+          : 'Masuk sebagai PIC untuk melihat tugas Anda, memperbarui status, dan mengunggah dokumen.';
+        elAuthFeedback.hidden = true;
+      }
+
+      elTabAdmin.addEventListener('click', function () { setLoginRole('admin'); });
+      elTabUser.addEventListener('click', function () { setLoginRole('user'); });
+
+      document.getElementById('btn-toggle-password').addEventListener('click', function () {
+        var isPwd = elPassword.type === 'password';
+        elPassword.type = isPwd ? 'text' : 'password';
+        elEyeIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+
+      document.getElementById('btn-forgot').addEventListener('click', function () {
+        showLoginError('Hubungi Admin Monitoring untuk mengatur ulang kata sandi akun Anda.');
+      });
+
+      document.getElementById('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!db) {
+          showLoginError('Konfigurasi Supabase belum diisi pada file index.html (SUPABASE_URL & SUPABASE_KEY).');
+          return;
+        }
+        var username = loginRole === 'admin'
+          ? document.getElementById('admin-username').value.trim()
+          : document.getElementById('pic-select').value;
+        var pwd = elPassword.value;
+
+        elBtnLogin.disabled = true;
+        elAuthFeedback.hidden = true;
+
+        try {
+          var res = await db
+            .from('app_users')
+            .select('username, role, password, jabatan')
+            .eq('username', username)
+            .eq('role', loginRole)
+            .maybeSingle();
+
+          if (res.error) throw res.error;
+          if (!res.data || res.data.password !== pwd) {
+            showLoginError('Nama akun atau kata sandi salah.');
+            return;
+          }
+
+          session = { role: res.data.role, name: res.data.username, jabatan: res.data.jabatan };
+          saveSession(session);
+          elPassword.value = '';
+          enterList();
+        } catch (err) {
+          showLoginError('Gagal terhubung ke server: ' + (err.message || 'Periksa koneksi internet.'));
+        } finally {
+          elBtnLogin.disabled = false;
+        }
+      });
+
+      // =========================================================
+      // LIST & REALTIME SYNC
+      // =========================================================
+      var elSessionLabel = document.getElementById('session-label');
+      var elPicScopeBar = document.getElementById('pic-scope-bar');
+      var elPicOnlyCheckbox = document.getElementById('pic-only-checkbox');
+      var elTaskList = document.getElementById('task-list');
+      var elEmptyState = document.getElementById('empty-state');
+      var elHeroPending = document.getElementById('hero-pending-count');
+      var elHeroTotal = document.getElementById('hero-total-count');
+      var elHeroBreakdown = document.getElementById('hero-breakdown');
+      var elVisibleCount = document.getElementById('visible-count-label');
+      var elSearch = document.getElementById('search-input');
+      var elTabList = document.getElementById('status-tablist');
+      var elRealtimeText = document.getElementById('realtime-text');
+
+      async function fetchTasks() {
+        if (!db) return;
+        var res = await db.from('tasks').select('*').order('created_at', { ascending: false });
+        if (!res.error && Array.isArray(res.data)) {
+          tasks = res.data.map(function (r) {
+            return {
+              id: r.id,
+              title: r.title,
+              pic: r.pic,
+              status: r.status,
+              issueDate: r.issue_date || '',
+              dueDate: r.due_date || '',
+              notes: r.notes || '',
+              docs: Array.isArray(r.docs) ? r.docs.map(normalizeDoc) : []
+            };
+          });
+          renderTasks();
+        }
+      }
+
+      function setupRealtime() {
+        if (!db || realtimeChannel) return;
+        realtimeChannel = db
+          .channel('tasks-realtime')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, function () {
+            fetchTasks();
+          })
+          .subscribe(function (status) {
+            elRealtimeText.textContent = status === 'SUBSCRIBED' ? 'Live' : 'Sync...';
+          });
+      }
+
+      function enterList() {
+        if (!session) { showView('login'); return; }
+        var isPic = session.role === 'user';
+        elSessionLabel.textContent = (isPic ? 'PIC: ' : 'Admin: ') + session.name;
+        elPicScopeBar.hidden = !isPic;
+        elPicOnlyCheckbox.checked = isPic;
+        showView('list');
+        fetchTasks();
+        setupRealtime();
+      }
+
+      function getScopedTasks() {
+        if (session && session.role === 'user' && elPicOnlyCheckbox.checked) {
+          return tasks.filter(function (t) { return t.pic.toLowerCase() === session.name.toLowerCase(); });
+        }
+        return tasks;
+      }
+
+      function renderTasks() {
+        var scoped = getScopedTasks();
+        var counts = { 'Pending': 0, 'Berjalan': 0, 'Akan Berjalan': 0, 'Selesai': 0 };
+        scoped.forEach(function (t) { if (counts[t.status] !== undefined) counts[t.status]++; });
+        elHeroPending.textContent = counts['Pending'] + ' Pending';
+        elHeroTotal.textContent = scoped.length + ' total isu';
+        elHeroBreakdown.textContent = counts['Berjalan'] + ' berjalan · ' + counts['Akan Berjalan'] + ' akan berjalan · ' + counts['Selesai'] + ' selesai';
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = scoped.filter(function (t) {
+          var matchStatus = activeFilter === 'Semua' || t.status === activeFilter;
+          var matchQuery = !q ||
+            t.title.toLowerCase().indexOf(q) !== -1 ||
+            t.pic.toLowerCase().indexOf(q) !== -1 ||
+            t.id.toLowerCase().indexOf(q) !== -1;
+          return matchStatus && matchQuery;
+        });
+
+        elVisibleCount.textContent = filtered.length + ' item';
+        elTaskList.innerHTML = '';
+
+        if (filtered.length === 0) { elEmptyState.hidden = false; return; }
+        elEmptyState.hidden = true;
+
+        filtered.forEach(function (task) {
+          var card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md hover:bg-light-surface-container-low cursor-pointer';
+          var docBadge = (task.docs && task.docs.length > 0)
+            ? '<span class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span><span class="tabular-nums">' + task.docs.length + '</span></span>'
+            : '';
+
+          card.innerHTML =
+            '<header class="flex items-start justify-between gap-gutter-sm">' +
+              '<h3 class="font-headline text-title-md text-light-on-surface text-balance">' + escapeHtml(task.title) + '</h3>' +
+              '<button type="button" data-action="cycle-status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap ' + statusClasses(task.status) + '">' + escapeHtml(task.status) + '</button>' +
+            '</header>' +
+            '<div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant">' +
+              '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span><span class="font-body text-body-sm">' + escapeHtml(task.pic) + '</span></div>' +
+              '<div class="flex items-center gap-gutter-md">' + docBadge +
+                '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md" aria-hidden="true">event</span><span class="font-mono text-mono-sm tabular-nums">' + escapeHtml(formatShortDate(task.dueDate || task.issueDate)) + '</span></div>' +
+              '</div>' +
+            '</div>';
+
+          card.addEventListener('click', async function (e) {
+            if (e.target.closest('[data-action="cycle-status"]')) {
+              e.stopPropagation();
+              var idx = STATUS_ORDER.indexOf(task.status);
+              var nextStatus = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
+              task.status = nextStatus;
+              renderTasks();
+              await db.from('tasks').update({ status: nextStatus }).eq('id', task.id);
+              return;
+            }
+            openDrawer(task);
+          });
+
+          elTaskList.appendChild(card);
+        });
+      }
+
+      elTabList.addEventListener('click', function (e) {
+        var tab = e.target.closest('[role="tab"]');
+        if (!tab) return;
+        activeFilter = tab.getAttribute('data-filter');
+        elTabList.querySelectorAll('[role="tab"]').forEach(function (btn) {
+          var sel = btn === tab;
+          btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+          btn.className = sel
+            ? 'px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap'
+            : 'px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap';
+        });
+        renderTasks();
+      });
+
+      elSearch.addEventListener('input', function (e) { searchQuery = e.target.value; renderTasks(); });
+      elPicOnlyCheckbox.addEventListener('change', renderTasks);
+
+      document.getElementById('btn-logout').addEventListener('click', function () {
+        if (realtimeChannel && db) { db.removeChannel(realtimeChannel); realtimeChannel = null; }
+        session = null;
+        saveSession(null);
+        showView('login');
+      });
+
+      // =========================================================
+      // DETAIL DRAWER
+      // =========================================================
+      var elBackdrop = document.getElementById('detail-backdrop');
+      var elDrawerEyebrow = document.getElementById('drawer-eyebrow');
+      var elFieldId = document.getElementById('field-id');
+      var elFieldTitle = document.getElementById('field-title');
+      var elFieldPic = document.getElementById('field-pic');
+      var elFieldStatus = document.getElementById('field-status');
+      var elFieldIssueDate = document.getElementById('field-issue-date');
+      var elFieldDueDate = document.getElementById('field-due-date');
+      var elFieldNotes = document.getElementById('field-notes');
+      var elFieldFiles = document.getElementById('field-files');
+      var elFilesList = document.getElementById('attached-files-list');
+      var elBtnSubmitDrawer = document.getElementById('btn-submit-drawer');
+
+      function renderDrawerFiles() {
+        elFilesList.innerHTML = '';
+        editingDocs.forEach(function (doc, idx) {
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant';
+          var labelHtml = (doc.url && /^https?:\/\//i.test(doc.url))
+            ? '<a href="' + escapeHtml(doc.url) + '" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-primary underline truncate">' + escapeHtml(doc.name) + '</a>'
+            : '<span class="font-body text-body-sm text-light-on-surface truncate">' + escapeHtml(doc.name) + '</span>';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">description</span>' + labelHtml + '</div>' +
+            '<button type="button" aria-label="Hapus dokumen" class="text-light-on-surface-variant hover:text-light-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+          li.querySelector('button').addEventListener('click', function () {
+            editingDocs.splice(idx, 1);
+            renderDrawerFiles();
+          });
+          elFilesList.appendChild(li);
+        });
+
+        pendingEditFiles.forEach(function (f, idx) {
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-status-upcoming-bg border border-light-outline-variant';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-body-md text-status-upcoming" aria-hidden="true">cloud_upload</span><span class="font-body text-body-sm text-status-upcoming truncate">' + escapeHtml(f.name) + ' (siap diunggah)</span></div>' +
+            '<button type="button" class="text-status-upcoming hover:text-light-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+          li.querySelector('button').addEventListener('click', function () {
+            pendingEditFiles.splice(idx, 1);
+            renderDrawerFiles();
+          });
+          elFilesList.appendChild(li);
+        });
+      }
+
+      function openDrawer(task) {
+        elDrawerEyebrow.textContent = task.id;
+        elFieldId.value = task.id;
+        elFieldTitle.value = task.title;
+        elFieldPic.value = task.pic;
+        elFieldStatus.value = task.status;
+        elFieldIssueDate.value = task.issueDate || '';
+        elFieldDueDate.value = task.dueDate || '';
+        elFieldNotes.value = task.notes || '';
+        editingDocs = (task.docs || []).map(normalizeDoc);
+        pendingEditFiles = [];
+        elFieldFiles.value = '';
+        renderDrawerFiles();
+        elBackdrop.hidden = false;
+      }
+
+      function closeDrawer() { elBackdrop.hidden = true; }
+      document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('btn-cancel-drawer').addEventListener('click', closeDrawer);
+      elBackdrop.addEventListener('click', function (e) { if (e.target === elBackdrop) closeDrawer(); });
+
+      elFieldFiles.addEventListener('change', function (e) {
+        Array.prototype.slice.call(e.target.files || []).forEach(function (f) { pendingEditFiles.push(f); });
+        renderDrawerFiles();
+      });
+
+      document.getElementById('btn-delete-task').addEventListener('click', async function () {
+        var id = elFieldId.value;
+        if (!confirm('Hapus pekerjaan ' + id + '?')) return;
+        await db.from('tasks').delete().eq('id', id);
+        closeDrawer();
+        fetchTasks();
+      });
+
+      document.getElementById('task-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var id = elFieldId.value;
+        elBtnSubmitDrawer.disabled = true;
+        elBtnSubmitDrawer.textContent = 'Menyimpan...';
+        try {
+          var uploaded = pendingEditFiles.length > 0 ? await uploadFilesToSupabase(id, pendingEditFiles) : [];
+          var allDocs = editingDocs.concat(uploaded);
+          var res = await db.from('tasks').update({
+            title: elFieldTitle.value.trim(),
+            pic: elFieldPic.value.trim(),
+            status: elFieldStatus.value,
+            issue_date: elFieldIssueDate.value,
+            due_date: elFieldDueDate.value,
+            notes: elFieldNotes.value.trim(),
+            docs: allDocs
+          }).eq('id', id);
+          if (res.error) throw res.error;
+          closeDrawer();
+          fetchTasks();
+        } catch (err) {
+          alert('Gagal menyimpan: ' + (err.message || err));
+        } finally {
+          elBtnSubmitDrawer.disabled = false;
+          elBtnSubmitDrawer.textContent = 'Simpan';
+        }
+      });
+
+      // =========================================================
+      // CREATE VIEW
+      // =========================================================
+      var elCreateForm = document.getElementById('create-task-form');
+      var elNewCode = document.getElementById('new-issue-code');
+      var elInputTitle = document.getElementById('input-title');
+      var elInputPic = document.getElementById('input-pic');
+      var elInputStatus = document.getElementById('input-status');
+      var elInputIssueDate = document.getElementById('input-issue-date');
+      var elInputDueDate = document.getElementById('input-due-date');
+      var elInputNotes = document.getElementById('input-notes');
+      var elInputFiles = document.getElementById('input-files');
+      var elUploadList = document.getElementById('upload-list');
+      var elBtnSubmitCreate = document.getElementById('btn-submit-create');
+
+      function styleCreateStatus(chosen) {
+        elInputStatus.value = chosen;
+        document.querySelectorAll('#status-selector [role="radio"]').forEach(function (btn) {
+          var status = btn.getAttribute('data-status');
+          var active = status === chosen;
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+          btn.className = 'flex items-center justify-center px-gutter-md py-gutter-sm rounded-md border font-label text-label-sm ' +
+            (active ? statusClasses(status) + ' border-light-primary' : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant');
+        });
+      }
+
+      function renderCreateFiles() {
+        elUploadList.innerHTML = '';
+        pendingCreateFiles.forEach(function (f, idx) {
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">description</span><span class="font-body text-body-sm text-light-on-surface truncate">' + escapeHtml(f.name) + '</span></div>' +
+            '<button type="button" class="text-light-on-surface-variant hover:text-light-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+          li.querySelector('button').addEventListener('click', function () {
+            pendingCreateFiles.splice(idx, 1);
+            renderCreateFiles();
+          });
+          elUploadList.appendChild(li);
+        });
+      }
+
+      function openCreateView() {
+        elCreateForm.reset();
+        elNewCode.textContent = nextIssueId();
+        elInputIssueDate.value = todayISO();
+        elInputPic.value = (session && session.role === 'user') ? session.name : '';
+        styleCreateStatus('Pending');
+        pendingCreateFiles = [];
+        renderCreateFiles();
+        showView('create');
+      }
+
+      document.getElementById('btn-open-add-header').addEventListener('click', openCreateView);
+      document.getElementById('btn-back-to-list').addEventListener('click', enterList);
+      document.getElementById('btn-cancel-create').addEventListener('click', enterList);
+
+      document.getElementById('pic-chips').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-pic]');
+        if (btn) elInputPic.value = btn.getAttribute('data-pic');
+      });
+
+      document.getElementById('status-selector').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-status]');
+        if (btn) styleCreateStatus(btn.getAttribute('data-status'));
+      });
+
+      elInputFiles.addEventListener('change', function (e) {
+        Array.prototype.slice.call(e.target.files || []).forEach(function (f) { pendingCreateFiles.push(f); });
+        renderCreateFiles();
+      });
+
+      elCreateForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var issueId = nextIssueId();
+        elBtnSubmitCreate.disabled = true;
+        elBtnSubmitCreate.innerHTML = '<span>Mengunggah &amp; Menyimpan...</span>';
+
+        try {
+          var uploadedDocs = pendingCreateFiles.length > 0 ? await uploadFilesToSupabase(issueId, pendingCreateFiles) : [];
+          var res = await db.from('tasks').insert([{
+            id: issueId,
+            title: elInputTitle.value.trim(),
+            pic: elInputPic.value.trim(),
+            status: elInputStatus.value,
+            issue_date: elInputIssueDate.value,
+            due_date: elInputDueDate.value,
+            notes: elInputNotes.value.trim(),
+            docs: uploadedDocs
+          }]);
+          if (res.error) throw res.error;
+          enterList();
+        } catch (err) {
+          alert('Gagal menyimpan pekerjaan: ' + (err.message || err));
+        } finally {
+          elBtnSubmitCreate.disabled = false;
+          elBtnSubmitCreate.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span><span>Simpan Pekerjaan</span>';
+        }
+      });
+
+      // Init
+      if (session && db) enterList();
+      else showView('login');
+    })();
+  </script>
+</body>
+</html>

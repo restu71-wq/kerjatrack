@@ -307,12 +307,10 @@
               <span id="create-pic-count" class="font-mono text-mono-sm text-light-on-surface-variant">0 dipilih</span>
             </div>
 
-            <!-- Selected Tags Box -->
             <div id="create-selected-pics" class="min-h-[42px] flex flex-wrap items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
               <span class="font-body text-body-sm text-light-on-surface-variant">Belum ada PIC dipilih</span>
             </div>
 
-            <!-- Manual Input + Add Button -->
             <div class="flex items-center gap-gutter-xs">
               <input id="input-pic-custom" type="text" placeholder="Ketik nama PIC lain lalu klik +" class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
               <button id="btn-add-create-pic" type="button" aria-label="Tambah tag PIC" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high whitespace-nowrap">
@@ -320,7 +318,6 @@
               </button>
             </div>
 
-            <!-- Quick Pick Chips (Toggle) -->
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-body text-body-sm text-light-on-surface-variant">Ketuk untuk pilih / lepas PIC:</span>
               <div id="create-pic-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
@@ -353,7 +350,7 @@
           </div>
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-light-on-surface">Keterangan</span>
-            <textarea id="input-notes" rows="3" placeholder="Catat konteks pekerjaan, kendala awal, atau target capaian..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            <textarea id="input-notes" rows="3" placeholder="Catat konteks pekerjaan, arahan, atau target capaian..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
           </label>
         </section>
 
@@ -440,10 +437,42 @@
           </label>
         </div>
 
-        <label class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm text-light-on-surface">Keterangan</span>
+        <!-- Keterangan (Read-only untuk PIC, Editable untuk Admin) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="field-notes" class="font-label text-label-sm text-light-on-surface">Keterangan</label>
+            <span id="notes-readonly-badge" hidden class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-[11px]">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+              <span>Hanya Baca</span>
+            </span>
+          </div>
           <textarea id="field-notes" rows="3" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
-        </label>
+        </div>
+
+        <!-- Feedback Update (Di bawah Keterangan) -->
+        <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">forum</span>
+              <span class="font-label text-label-sm text-light-on-surface">Feedback Update</span>
+            </div>
+            <span id="feedback-count-badge" class="font-mono text-mono-sm text-light-on-surface-variant">0 update</span>
+          </div>
+
+          <!-- Input Tambah Feedback -->
+          <div class="flex flex-col gap-gutter-xs">
+            <textarea id="field-feedback-input" rows="2" placeholder="Tulis feedback update progres, kendala, atau tindak lanjut..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            <div class="flex justify-end">
+              <button id="btn-send-feedback" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+                <span>Kirim Feedback</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Riwayat Feedback -->
+          <ul id="feedback-list" class="flex flex-col gap-gutter-xs max-h-48 overflow-y-auto"></ul>
+        </div>
 
         <div class="flex flex-col gap-gutter-sm">
           <span class="font-label text-label-sm text-light-on-surface">Dokumen Pendukung (klik nama file untuk buka/unduh)</span>
@@ -473,8 +502,7 @@
       // =========================================================
       var SUPABASE_URL = 'https://rmuqbmuifujicvnojkmj.supabase.co';
       var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJtdXFibXVpZnVqaWN2bm9qa21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNzU5OTksImV4cCI6MjExMzY1MTk5OX0.cjEARhGbRkBrwH6sahkuNoVb18IwuTM11KO0s9s3WQw';
-      
-      // Otomatis bersihkan /rest/v1 atau / di akhir jika terbawa saat copy-paste
+
       var CLEAN_URL = SUPABASE_URL.trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
 
       var db = null;
@@ -504,10 +532,11 @@
       var loginRole = 'admin';
       var realtimeChannel = null;
 
-      // State Multi-PIC & File
+      var currentEditingTask = null;
       var createSelectedPics = [];
       var editSelectedPics = [];
       var editingDocs = [];
+      var editingFeedbacks = [];
       var pendingEditFiles = [];
       var pendingCreateFiles = [];
 
@@ -541,6 +570,19 @@
         return parts[2] + ' ' + (months[parseInt(parts[1], 10) - 1] || parts[1]) + ' ' + parts[0];
       }
 
+      function formatDateTime(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        var dd = String(d.getDate()).padStart(2, '0');
+        var mm = months[d.getMonth()];
+        var yy = d.getFullYear();
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mi = String(d.getMinutes()).padStart(2, '0');
+        return dd + ' ' + mm + ' ' + yy + ', ' + hh + ':' + mi;
+      }
+
       function statusClasses(status) {
         if (status === 'Pending') return 'bg-status-pending-bg text-status-pending';
         if (status === 'Berjalan') return 'bg-status-progress-bg text-status-progress';
@@ -553,7 +595,16 @@
         return { name: d.name || 'Dokumen', url: d.url || '', path: d.path || '' };
       }
 
-      // Parse & Format Multi-PIC (dipisah koma)
+      function normalizeFeedback(fb) {
+        return {
+          id: fb.id || ('fb_' + Math.random().toString(36).slice(2, 8)),
+          author: fb.author || 'Anonim',
+          role: fb.role || 'user',
+          message: fb.message || '',
+          createdAt: fb.createdAt || ''
+        };
+      }
+
       function parsePics(picStr) {
         if (!picStr) return [];
         var seen = {};
@@ -569,9 +620,7 @@
         return result;
       }
 
-      function formatPics(arr) {
-        return (arr || []).join(', ');
-      }
+      function formatPics(arr) { return (arr || []).join(', '); }
 
       function hasPic(arr, name) {
         var target = String(name || '').trim().toLowerCase();
@@ -642,7 +691,6 @@
         return uploaded;
       }
 
-      // Reusable Multi-PIC UI Renderer
       function renderPicSelector(selectedArr, boxEl, countEl, chipsEl) {
         countEl.textContent = selectedArr.length + ' dipilih';
         boxEl.innerHTML = '';
@@ -731,7 +779,7 @@
         elRoleNoteIcon.textContent = isAdmin ? 'admin_panel_settings' : 'badge';
         elRoleNoteText.textContent = isAdmin
           ? 'Akses penuh untuk memantau seluruh pekerjaan, PIC, dan dokumen pendukung.'
-          : 'Masuk sebagai PIC untuk melihat tugas Anda, memperbarui status, dan mengunggah dokumen.';
+          : 'Masuk sebagai PIC untuk melihat tugas Anda, memperbarui status, dan mengirim feedback update.';
         elAuthFeedback.hidden = true;
       }
 
@@ -818,7 +866,8 @@
               issueDate: r.issue_date || '',
               dueDate: r.due_date || '',
               notes: r.notes || '',
-              docs: Array.isArray(r.docs) ? r.docs.map(normalizeDoc) : []
+              docs: Array.isArray(r.docs) ? r.docs.map(normalizeDoc) : [],
+              feedbacks: Array.isArray(r.feedbacks) ? r.feedbacks.map(normalizeFeedback) : []
             };
           });
           renderTasks();
@@ -883,8 +932,13 @@
         filtered.forEach(function (task) {
           var card = document.createElement('article');
           card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md hover:bg-light-surface-container-low cursor-pointer';
+
           var docBadge = (task.docs && task.docs.length > 0)
-            ? '<span class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span><span class="tabular-nums">' + task.docs.length + '</span></span>'
+            ? '<span class="inline-flex items-center gap-0.5 text-light-primary font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span><span class="tabular-nums">' + task.docs.length + '</span></span>'
+            : '';
+
+          var fbBadge = (task.feedbacks && task.feedbacks.length > 0)
+            ? '<span class="inline-flex items-center gap-0.5 text-status-upcoming font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span><span class="tabular-nums">' + task.feedbacks.length + '</span></span>'
             : '';
 
           var picIcon = task.pics.length > 1 ? 'group' : 'person';
@@ -902,7 +956,7 @@
                 '<span class="material-symbols-outlined text-body-md mt-0.5 shrink-0" aria-hidden="true">' + picIcon + '</span>' +
                 '<div class="flex flex-wrap items-center gap-1">' + picTagsHtml + '</div>' +
               '</div>' +
-              '<div class="flex items-center gap-gutter-md shrink-0">' + docBadge +
+              '<div class="flex items-center gap-gutter-sm shrink-0">' + fbBadge + docBadge +
                 '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md" aria-hidden="true">event</span><span class="font-mono text-mono-sm tabular-nums">' + escapeHtml(formatShortDate(task.dueDate || task.issueDate)) + '</span></div>' +
               '</div>' +
             '</div>';
@@ -949,7 +1003,7 @@
       });
 
       // =========================================================
-      // DETAIL DRAWER (MULTI-PIC)
+      // DETAIL DRAWER (KETERANGAN READ-ONLY FOR PIC + FEEDBACK UPDATE)
       // =========================================================
       var elBackdrop = document.getElementById('detail-backdrop');
       var elDrawerEyebrow = document.getElementById('drawer-eyebrow');
@@ -959,6 +1013,11 @@
       var elFieldIssueDate = document.getElementById('field-issue-date');
       var elFieldDueDate = document.getElementById('field-due-date');
       var elFieldNotes = document.getElementById('field-notes');
+      var elNotesReadonlyBadge = document.getElementById('notes-readonly-badge');
+      var elFieldFeedbackInput = document.getElementById('field-feedback-input');
+      var elBtnSendFeedback = document.getElementById('btn-send-feedback');
+      var elFeedbackCountBadge = document.getElementById('feedback-count-badge');
+      var elFeedbackList = document.getElementById('feedback-list');
       var elFieldFiles = document.getElementById('field-files');
       var elFilesList = document.getElementById('attached-files-list');
       var elBtnSubmitDrawer = document.getElementById('btn-submit-drawer');
@@ -979,6 +1038,90 @@
       document.getElementById('btn-add-edit-pic').addEventListener('click', addCustomEditPic);
       elFieldPicCustom.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); addCustomEditPic(); }
+      });
+
+      function renderFeedbackList() {
+        elFeedbackCountBadge.textContent = editingFeedbacks.length + ' update';
+        elFeedbackList.innerHTML = '';
+
+        if (editingFeedbacks.length === 0) {
+          elFeedbackList.innerHTML = '<li class="font-body text-body-sm text-light-on-surface-variant py-gutter-xs">Belum ada feedback update dari PIC.</li>';
+          return;
+        }
+
+        editingFeedbacks.forEach(function (fb, idx) {
+          var li = document.createElement('li');
+          li.className = 'p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs';
+
+          var roleBadgeClass = fb.role === 'admin'
+            ? 'bg-status-progress-bg text-status-progress'
+            : 'bg-status-upcoming-bg text-status-upcoming';
+          var roleText = fb.role === 'admin' ? 'Admin' : 'PIC';
+          var canDelete = session && (session.role === 'admin' || session.name === fb.author);
+
+          li.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-xs">' +
+              '<div class="flex items-center gap-gutter-xs min-w-0">' +
+                '<span class="font-label text-label-sm text-light-on-surface truncate">' + escapeHtml(fb.author) + '</span>' +
+                '<span class="px-1.5 py-0.5 rounded-full font-label text-[10px] ' + roleBadgeClass + '">' + roleText + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-xs shrink-0">' +
+                '<span class="font-mono text-[11px] text-light-on-surface-variant">' + escapeHtml(formatDateTime(fb.createdAt)) + '</span>' +
+                (canDelete ? '<button type="button" aria-label="Hapus feedback" class="text-light-on-surface-variant hover:text-light-error"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span></button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<p class="font-body text-body-sm text-light-on-surface whitespace-pre-line">' + escapeHtml(fb.message) + '</p>';
+
+          var delBtn = li.querySelector('button');
+          if (delBtn) {
+            delBtn.addEventListener('click', async function () {
+              if (!confirm('Hapus feedback update ini?')) return;
+              var removed = editingFeedbacks.splice(idx, 1);
+              renderFeedbackList();
+              var res = await db.from('tasks').update({ feedbacks: editingFeedbacks }).eq('id', elFieldId.value);
+              if (res.error) {
+                editingFeedbacks.splice(idx, 0, removed[0]);
+                renderFeedbackList();
+                alert('Gagal menghapus feedback: ' + res.error.message);
+              } else {
+                fetchTasks();
+              }
+            });
+          }
+
+          elFeedbackList.appendChild(li);
+        });
+      }
+
+      elBtnSendFeedback.addEventListener('click', async function () {
+        var msg = elFieldFeedbackInput.value.trim();
+        if (!msg) {
+          elFieldFeedbackInput.focus();
+          return;
+        }
+        var id = elFieldId.value;
+        var newFb = {
+          id: 'fb_' + Date.now(),
+          author: session ? session.name : 'User',
+          role: session ? session.role : 'user',
+          message: msg,
+          createdAt: new Date().toISOString()
+        };
+
+        elBtnSendFeedback.disabled = true;
+        try {
+          var nextFeedbacks = [newFb].concat(editingFeedbacks);
+          var res = await db.from('tasks').update({ feedbacks: nextFeedbacks }).eq('id', id);
+          if (res.error) throw res.error;
+          editingFeedbacks = nextFeedbacks;
+          elFieldFeedbackInput.value = '';
+          renderFeedbackList();
+          fetchTasks();
+        } catch (err) {
+          alert('Gagal mengirim feedback: ' + (err.message || err) + '\n\nPastikan kolom feedbacks sudah dibuat di Supabase (langkah SQL).');
+        } finally {
+          elBtnSendFeedback.disabled = false;
+        }
       });
 
       function renderDrawerFiles() {
@@ -1014,6 +1157,9 @@
       }
 
       function openDrawer(task) {
+        currentEditingTask = task;
+        var isPic = session && session.role === 'user';
+
         elDrawerEyebrow.textContent = task.id;
         elFieldId.value = task.id;
         elFieldTitle.value = task.title;
@@ -1023,7 +1169,19 @@
         elFieldStatus.value = task.status;
         elFieldIssueDate.value = task.issueDate || '';
         elFieldDueDate.value = task.dueDate || '';
+
+        // Keterangan: hanya baca untuk PIC, bisa diedit untuk Admin
         elFieldNotes.value = task.notes || '';
+        elFieldNotes.readOnly = isPic;
+        elNotesReadonlyBadge.hidden = !isPic;
+        elFieldNotes.className = isPic
+          ? 'w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-body-md cursor-not-allowed focus:outline-none'
+          : 'w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary';
+
+        editingFeedbacks = (task.feedbacks || []).map(normalizeFeedback);
+        elFieldFeedbackInput.value = '';
+        renderFeedbackList();
+
         editingDocs = (task.docs || []).map(normalizeDoc);
         pendingEditFiles = [];
         elFieldFiles.value = '';
@@ -1031,7 +1189,7 @@
         elBackdrop.hidden = false;
       }
 
-      function closeDrawer() { elBackdrop.hidden = true; }
+      function closeDrawer() { elBackdrop.hidden = true; currentEditingTask = null; }
       document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
       document.getElementById('btn-cancel-drawer').addEventListener('click', closeDrawer);
       elBackdrop.addEventListener('click', function (e) { if (e.target === elBackdrop) closeDrawer(); });
@@ -1057,7 +1215,24 @@
           elFieldPicCustom.focus();
           return;
         }
+
         var id = elFieldId.value;
+        var isPic = session && session.role === 'user';
+        var finalNotes = isPic && currentEditingTask ? currentEditingTask.notes : elFieldNotes.value.trim();
+
+        // Jika user mengisi feedback namun langsung menekan Simpan
+        var pendingFbText = elFieldFeedbackInput.value.trim();
+        var nextFeedbacks = editingFeedbacks.slice();
+        if (pendingFbText) {
+          nextFeedbacks.unshift({
+            id: 'fb_' + Date.now(),
+            author: session ? session.name : 'User',
+            role: session ? session.role : 'user',
+            message: pendingFbText,
+            createdAt: new Date().toISOString()
+          });
+        }
+
         elBtnSubmitDrawer.disabled = true;
         elBtnSubmitDrawer.textContent = 'Menyimpan...';
         try {
@@ -1069,8 +1244,9 @@
             status: elFieldStatus.value,
             issue_date: elFieldIssueDate.value,
             due_date: elFieldDueDate.value,
-            notes: elFieldNotes.value.trim(),
-            docs: allDocs
+            notes: finalNotes,
+            docs: allDocs,
+            feedbacks: nextFeedbacks
           }).eq('id', id);
           if (res.error) throw res.error;
           closeDrawer();
@@ -1084,7 +1260,7 @@
       });
 
       // =========================================================
-      // CREATE VIEW (MULTI-PIC)
+      // CREATE VIEW
       // =========================================================
       var elCreateForm = document.getElementById('create-task-form');
       var elNewCode = document.getElementById('new-issue-code');
@@ -1187,7 +1363,8 @@
             issue_date: elInputIssueDate.value,
             due_date: elInputDueDate.value,
             notes: elInputNotes.value.trim(),
-            docs: uploadedDocs
+            docs: uploadedDocs,
+            feedbacks: []
           }]);
           if (res.error) throw res.error;
           enterList();

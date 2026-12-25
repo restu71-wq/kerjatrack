@@ -395,13 +395,19 @@
       <form id="task-form" class="flex flex-col gap-gutter-md">
         <input type="hidden" id="field-id">
 
-        <label class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm text-light-on-surface">Nama Proyek / Isu</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="field-title" class="font-label text-label-sm text-light-on-surface">Nama Proyek / Isu</label>
+            <span id="title-readonly-badge" hidden class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-[11px]">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+              <span>Hanya Baca</span>
+            </span>
+          </div>
           <input id="field-title" type="text" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-        </label>
+        </div>
 
-        <!-- Multi-PIC Tagger (Edit Drawer) -->
-        <div class="flex flex-col gap-gutter-sm">
+        <!-- Multi-PIC Tagger (HANYA MUNCUL UNTUK ADMIN) -->
+        <div id="edit-pic-section" class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-label text-label-sm text-light-on-surface">Tag PIC (Bisa lebih dari 1)</span>
             <span id="edit-pic-count" class="font-mono text-mono-sm text-light-on-surface-variant">0 dipilih</span>
@@ -426,15 +432,34 @@
           </select>
         </label>
 
-        <div class="grid grid-cols-2 gap-gutter-md">
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">Tanggal Isu</span>
-            <input id="field-issue-date" type="date" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </label>
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">Tanggal Selesai</span>
-            <input id="field-due-date" type="date" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </label>
+        <!-- Tanggal Isu & Tanggal Selesai (Hanya baca untuk PIC, editable untuk Admin) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface">Jadwal Target</span>
+            <span id="dates-readonly-badge" hidden class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-[11px]">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+              <span>Hanya Baca</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Tanggal Isu</span>
+              <input id="field-issue-date" type="date" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Tanggal Selesai (Target)</span>
+              <input id="field-due-date" type="date" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+        </div>
+
+        <!-- Info Tanggal Selesai Aktual & Status Over XX Hari -->
+        <div id="actual-done-box" hidden class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface">Tanggal Selesai Aktual</span>
+            <span id="actual-done-badge" class="inline-flex items-center px-2 py-0.5 rounded-full font-label text-[11px]"></span>
+          </div>
+          <p id="actual-done-detail" class="font-body text-body-sm text-light-on-surface-variant"></p>
         </div>
 
         <!-- Keterangan (Read-only untuk PIC, Editable untuk Admin) -->
@@ -459,7 +484,6 @@
             <span id="feedback-count-badge" class="font-mono text-mono-sm text-light-on-surface-variant">0 update</span>
           </div>
 
-          <!-- Input Tambah Feedback -->
           <div class="flex flex-col gap-gutter-xs">
             <textarea id="field-feedback-input" rows="2" placeholder="Tulis feedback update progres, kendala, atau tindak lanjut..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
             <div class="flex justify-end">
@@ -470,7 +494,6 @@
             </div>
           </div>
 
-          <!-- Riwayat Feedback -->
           <ul id="feedback-list" class="flex flex-col gap-gutter-xs max-h-48 overflow-y-auto"></ul>
         </div>
 
@@ -554,7 +577,21 @@
         } catch (e) {}
       }
 
-      function todayISO() { return new Date().toISOString().slice(0, 10); }
+      // Tanggal hari ini berdasarkan waktu lokal perangkat (WIB/WITA/WIT)
+      function localTodayISO() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function parseLocalDate(iso) {
+        if (!iso) return null;
+        var p = String(iso).split('-');
+        if (p.length !== 3) return null;
+        return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      }
 
       function escapeHtml(str) {
         return String(str || '')
@@ -581,6 +618,60 @@
         var hh = String(d.getHours()).padStart(2, '0');
         var mi = String(d.getMinutes()).padStart(2, '0');
         return dd + ' ' + mm + ' ' + yy + ', ' + hh + ':' + mi;
+      }
+
+      function calcOverdueInfo(dueDateStr, actualDateStr) {
+        if (!actualDateStr) return null;
+        var actual = parseLocalDate(actualDateStr);
+        var due = parseLocalDate(dueDateStr);
+        if (!actual || !due) {
+          return {
+            status: 'no-target',
+            days: 0,
+            badgeText: 'Aktual: ' + formatShortDate(actualDateStr),
+            feedbackText: 'Selesai pada ' + formatShortDate(actualDateStr) + ' (belum ada tanggal target).',
+            badgeClass: 'bg-status-done-bg text-status-done'
+          };
+        }
+        var diffDays = Math.round((actual.getTime() - due.getTime()) / 86400000);
+        if (diffDays > 0) {
+          return {
+            status: 'over',
+            days: diffDays,
+            badgeText: 'Over "' + diffDays + '" Hari',
+            feedbackText: 'Over "' + diffDays + '" Hari dari tanggal selesai yang ditentukan admin (' + formatShortDate(dueDateStr) + ').',
+            badgeClass: 'bg-light-error-container text-light-on-error-container'
+          };
+        }
+        if (diffDays === 0) {
+          return {
+            status: 'ontime',
+            days: 0,
+            badgeText: 'Tepat Waktu',
+            feedbackText: 'Selesai tepat waktu sesuai tanggal selesai (' + formatShortDate(dueDateStr) + ').',
+            badgeClass: 'bg-status-done-bg text-status-done'
+          };
+        }
+        var earlyDays = Math.abs(diffDays);
+        return {
+          status: 'early',
+          days: earlyDays,
+          badgeText: 'Lebih Cepat ' + earlyDays + ' Hari',
+          feedbackText: 'Selesai lebih cepat ' + earlyDays + ' Hari dari tanggal selesai (' + formatShortDate(dueDateStr) + ').',
+          badgeClass: 'bg-status-done-bg text-status-done'
+        };
+      }
+
+      function buildCompletionFeedback(dueDateStr, actualDateStr) {
+        var info = calcOverdueInfo(dueDateStr, actualDateStr);
+        var msg = '[Selesai • Aktual ' + formatShortDate(actualDateStr) + '] ' + (info ? info.feedbackText : '');
+        return {
+          id: 'fb_' + Date.now(),
+          author: session ? session.name : 'Sistem',
+          role: session ? session.role : 'user',
+          message: msg,
+          createdAt: new Date().toISOString()
+        };
       }
 
       function statusClasses(status) {
@@ -865,6 +956,7 @@
               status: r.status,
               issueDate: r.issue_date || '',
               dueDate: r.due_date || '',
+              actualDoneDate: r.actual_done_date || '',
               notes: r.notes || '',
               docs: Array.isArray(r.docs) ? r.docs.map(normalizeDoc) : [],
               feedbacks: Array.isArray(r.feedbacks) ? r.feedbacks.map(normalizeFeedback) : []
@@ -946,6 +1038,16 @@
             return '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(p) + '</span>';
           }).join('');
 
+          var actualHtml = '';
+          if (task.status === 'Selesai' && task.actualDoneDate) {
+            var overInfo = calcOverdueInfo(task.dueDate, task.actualDoneDate);
+            actualHtml =
+              '<div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant/60">' +
+                '<span class="font-mono text-[11px] text-light-on-surface-variant">Selesai Aktual: ' + escapeHtml(formatShortDate(task.actualDoneDate)) + '</span>' +
+                (overInfo ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label text-[11px] ' + overInfo.badgeClass + '">' + escapeHtml(overInfo.badgeText) + '</span>' : '') +
+              '</div>';
+          }
+
           card.innerHTML =
             '<header class="flex items-start justify-between gap-gutter-sm">' +
               '<h3 class="font-headline text-title-md text-light-on-surface text-balance">' + escapeHtml(task.title) + '</h3>' +
@@ -959,16 +1061,36 @@
               '<div class="flex items-center gap-gutter-sm shrink-0">' + fbBadge + docBadge +
                 '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md" aria-hidden="true">event</span><span class="font-mono text-mono-sm tabular-nums">' + escapeHtml(formatShortDate(task.dueDate || task.issueDate)) + '</span></div>' +
               '</div>' +
-            '</div>';
+            '</div>' +
+            actualHtml;
 
           card.addEventListener('click', async function (e) {
             if (e.target.closest('[data-action="cycle-status"]')) {
               e.stopPropagation();
               var idx = STATUS_ORDER.indexOf(task.status);
               var nextStatus = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
+              var nextActual = nextStatus === 'Selesai' ? localTodayISO() : '';
+              var nextFeedbacks = (task.feedbacks || []).slice();
+
+              if (nextStatus === 'Selesai') {
+                nextFeedbacks.unshift(buildCompletionFeedback(task.dueDate, nextActual));
+              }
+
               task.status = nextStatus;
+              task.actualDoneDate = nextActual;
+              task.feedbacks = nextFeedbacks;
               renderTasks();
-              await db.from('tasks').update({ status: nextStatus }).eq('id', task.id);
+
+              var res = await db.from('tasks').update({
+                status: nextStatus,
+                actual_done_date: nextActual,
+                feedbacks: nextFeedbacks
+              }).eq('id', task.id);
+
+              if (res.error) {
+                alert('Gagal memperbarui status: ' + res.error.message);
+                fetchTasks();
+              }
               return;
             }
             openDrawer(task);
@@ -1003,15 +1125,21 @@
       });
 
       // =========================================================
-      // DETAIL DRAWER (KETERANGAN READ-ONLY FOR PIC + FEEDBACK UPDATE)
+      // DETAIL DRAWER
       // =========================================================
       var elBackdrop = document.getElementById('detail-backdrop');
       var elDrawerEyebrow = document.getElementById('drawer-eyebrow');
       var elFieldId = document.getElementById('field-id');
       var elFieldTitle = document.getElementById('field-title');
+      var elTitleReadonlyBadge = document.getElementById('title-readonly-badge');
+      var elEditPicSection = document.getElementById('edit-pic-section');
       var elFieldStatus = document.getElementById('field-status');
       var elFieldIssueDate = document.getElementById('field-issue-date');
       var elFieldDueDate = document.getElementById('field-due-date');
+      var elDatesReadonlyBadge = document.getElementById('dates-readonly-badge');
+      var elActualDoneBox = document.getElementById('actual-done-box');
+      var elActualDoneBadge = document.getElementById('actual-done-badge');
+      var elActualDoneDetail = document.getElementById('actual-done-detail');
       var elFieldNotes = document.getElementById('field-notes');
       var elNotesReadonlyBadge = document.getElementById('notes-readonly-badge');
       var elFieldFeedbackInput = document.getElementById('field-feedback-input');
@@ -1020,6 +1148,7 @@
       var elFeedbackList = document.getElementById('feedback-list');
       var elFieldFiles = document.getElementById('field-files');
       var elFilesList = document.getElementById('attached-files-list');
+      var elBtnDeleteTask = document.getElementById('btn-delete-task');
       var elBtnSubmitDrawer = document.getElementById('btn-submit-drawer');
 
       var elEditSelectedPics = document.getElementById('edit-selected-pics');
@@ -1039,6 +1168,27 @@
       elFieldPicCustom.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); addCustomEditPic(); }
       });
+
+      function renderActualDonePreview() {
+        var statusVal = elFieldStatus.value;
+        if (statusVal !== 'Selesai') {
+          elActualDoneBox.hidden = true;
+          return;
+        }
+        var actualDateStr = (currentEditingTask && currentEditingTask.status === 'Selesai' && currentEditingTask.actualDoneDate)
+          ? currentEditingTask.actualDoneDate
+          : localTodayISO();
+        var dueStr = elFieldDueDate.value;
+        var info = calcOverdueInfo(dueStr, actualDateStr);
+
+        elActualDoneBox.hidden = false;
+        elActualDoneBadge.textContent = info ? info.badgeText : '';
+        elActualDoneBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label text-[11px] ' + (info ? info.badgeClass : '');
+        elActualDoneDetail.textContent = 'Tercatat selesai pada ' + formatShortDate(actualDateStr) + (info ? ' · ' + info.feedbackText : '');
+      }
+
+      elFieldStatus.addEventListener('change', renderActualDonePreview);
+      elFieldDueDate.addEventListener('change', renderActualDonePreview);
 
       function renderFeedbackList() {
         elFeedbackCountBadge.textContent = editingFeedbacks.length + ' update';
@@ -1118,7 +1268,7 @@
           renderFeedbackList();
           fetchTasks();
         } catch (err) {
-          alert('Gagal mengirim feedback: ' + (err.message || err) + '\n\nPastikan kolom feedbacks sudah dibuat di Supabase (langkah SQL).');
+          alert('Gagal mengirim feedback: ' + (err.message || err));
         } finally {
           elBtnSendFeedback.disabled = false;
         }
@@ -1162,15 +1312,41 @@
 
         elDrawerEyebrow.textContent = task.id;
         elFieldId.value = task.id;
+
+        // Judul: read-only untuk PIC, editable untuk Admin
         elFieldTitle.value = task.title;
+        elFieldTitle.readOnly = isPic;
+        elTitleReadonlyBadge.hidden = !isPic;
+        elFieldTitle.className = isPic
+          ? 'w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-body-md cursor-not-allowed focus:outline-none'
+          : 'w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary';
+
+        // Kolom PIC & Tombol Hapus: tidak dimunculkan untuk PIC
+        elEditPicSection.hidden = isPic;
+        elBtnDeleteTask.hidden = isPic;
         editSelectedPics = (task.pics || parsePics(task.pic)).slice();
         elFieldPicCustom.value = '';
-        renderPicSelector(editSelectedPics, elEditSelectedPics, elEditPicCount, elEditPicChips);
+        if (!isPic) {
+          renderPicSelector(editSelectedPics, elEditSelectedPics, elEditPicCount, elEditPicChips);
+        }
+
         elFieldStatus.value = task.status;
+
+        // Tanggal Isu & Tanggal Selesai: tidak bisa diedit untuk PIC
         elFieldIssueDate.value = task.issueDate || '';
         elFieldDueDate.value = task.dueDate || '';
+        elFieldIssueDate.readOnly = isPic;
+        elFieldDueDate.readOnly = isPic;
+        elDatesReadonlyBadge.hidden = !isPic;
+        var dateReadonlyClass = 'w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm cursor-not-allowed pointer-events-none focus:outline-none';
+        var dateEditableClass = 'w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary';
+        elFieldIssueDate.className = isPic ? dateReadonlyClass : dateEditableClass;
+        elFieldDueDate.className = isPic ? dateReadonlyClass : dateEditableClass;
 
-        // Keterangan: hanya baca untuk PIC, bisa diedit untuk Admin
+        // Info Aktual & Over XX Hari
+        renderActualDonePreview();
+
+        // Keterangan: hanya baca untuk PIC
         elFieldNotes.value = task.notes || '';
         elFieldNotes.readOnly = isPic;
         elNotesReadonlyBadge.hidden = !isPic;
@@ -1192,14 +1368,15 @@
       function closeDrawer() { elBackdrop.hidden = true; currentEditingTask = null; }
       document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
       document.getElementById('btn-cancel-drawer').addEventListener('click', closeDrawer);
-      elBackdrop.addEventListener('click', function (e) { if (e.target === elBackdrop) closeDrawer(); });
+      // Catatan: Tidak ada event click di elBackdrop agar pop-up tidak tertutup saat tidak sengaja klik di luar!
 
       elFieldFiles.addEventListener('change', function (e) {
         Array.prototype.slice.call(e.target.files || []).forEach(function (f) { pendingEditFiles.push(f); });
         renderDrawerFiles();
       });
 
-      document.getElementById('btn-delete-task').addEventListener('click', async function () {
+      elBtnDeleteTask.addEventListener('click', async function () {
+        if (session && session.role === 'user') return;
         var id = elFieldId.value;
         if (!confirm('Hapus pekerjaan ' + id + '?')) return;
         await db.from('tasks').delete().eq('id', id);
@@ -1209,20 +1386,33 @@
 
       document.getElementById('task-form').addEventListener('submit', async function (e) {
         e.preventDefault();
-        if (elFieldPicCustom.value.trim()) addCustomEditPic();
-        if (editSelectedPics.length === 0) {
+        var isPic = session && session.role === 'user';
+
+        if (!isPic && elFieldPicCustom.value.trim()) addCustomEditPic();
+        if (!isPic && editSelectedPics.length === 0) {
           alert('Pilih minimal 1 PIC untuk pekerjaan ini.');
           elFieldPicCustom.focus();
           return;
         }
 
         var id = elFieldId.value;
-        var isPic = session && session.role === 'user';
+        var finalTitle = isPic && currentEditingTask ? currentEditingTask.title : elFieldTitle.value.trim();
+        var finalPic = isPic && currentEditingTask ? currentEditingTask.pic : formatPics(editSelectedPics);
+        var finalIssueDate = isPic && currentEditingTask ? currentEditingTask.issueDate : elFieldIssueDate.value;
+        var finalDueDate = isPic && currentEditingTask ? currentEditingTask.dueDate : elFieldDueDate.value;
         var finalNotes = isPic && currentEditingTask ? currentEditingTask.notes : elFieldNotes.value.trim();
+        var newStatus = elFieldStatus.value;
 
-        // Jika user mengisi feedback namun langsung menekan Simpan
-        var pendingFbText = elFieldFeedbackInput.value.trim();
+        var wasDone = currentEditingTask && currentEditingTask.status === 'Selesai';
+        var finalActualDoneDate = '';
+        if (newStatus === 'Selesai') {
+          finalActualDoneDate = (wasDone && currentEditingTask.actualDoneDate)
+            ? currentEditingTask.actualDoneDate
+            : localTodayISO();
+        }
+
         var nextFeedbacks = editingFeedbacks.slice();
+        var pendingFbText = elFieldFeedbackInput.value.trim();
         if (pendingFbText) {
           nextFeedbacks.unshift({
             id: 'fb_' + Date.now(),
@@ -1232,6 +1422,10 @@
             createdAt: new Date().toISOString()
           });
         }
+        // Catat feedback otomatis Over "XX" Hari saat status berubah menjadi Selesai
+        if (newStatus === 'Selesai' && !wasDone) {
+          nextFeedbacks.unshift(buildCompletionFeedback(finalDueDate, finalActualDoneDate));
+        }
 
         elBtnSubmitDrawer.disabled = true;
         elBtnSubmitDrawer.textContent = 'Menyimpan...';
@@ -1239,11 +1433,12 @@
           var uploaded = pendingEditFiles.length > 0 ? await uploadFilesToSupabase(id, pendingEditFiles) : [];
           var allDocs = editingDocs.concat(uploaded);
           var res = await db.from('tasks').update({
-            title: elFieldTitle.value.trim(),
-            pic: formatPics(editSelectedPics),
-            status: elFieldStatus.value,
-            issue_date: elFieldIssueDate.value,
-            due_date: elFieldDueDate.value,
+            title: finalTitle,
+            pic: finalPic,
+            status: newStatus,
+            issue_date: finalIssueDate,
+            due_date: finalDueDate,
+            actual_done_date: finalActualDoneDate,
             notes: finalNotes,
             docs: allDocs,
             feedbacks: nextFeedbacks
@@ -1321,7 +1516,7 @@
       function openCreateView() {
         elCreateForm.reset();
         elNewCode.textContent = nextIssueId();
-        elInputIssueDate.value = todayISO();
+        elInputIssueDate.value = localTodayISO();
         createSelectedPics = (session && session.role === 'user') ? [session.name] : [];
         elInputPicCustom.value = '';
         renderPicSelector(createSelectedPics, elCreateSelectedPics, elCreatePicCount, elCreatePicChips);
@@ -1350,6 +1545,11 @@
         }
 
         var issueId = nextIssueId();
+        var initStatus = elInputStatus.value;
+        var initDue = elInputDueDate.value;
+        var initActual = initStatus === 'Selesai' ? localTodayISO() : '';
+        var initFeedbacks = initStatus === 'Selesai' ? [buildCompletionFeedback(initDue, initActual)] : [];
+
         elBtnSubmitCreate.disabled = true;
         elBtnSubmitCreate.innerHTML = '<span>Mengunggah &amp; Menyimpan...</span>';
 
@@ -1359,12 +1559,13 @@
             id: issueId,
             title: elInputTitle.value.trim(),
             pic: formatPics(createSelectedPics),
-            status: elInputStatus.value,
+            status: initStatus,
             issue_date: elInputIssueDate.value,
-            due_date: elInputDueDate.value,
+            due_date: initDue,
+            actual_done_date: initActual,
             notes: elInputNotes.value.trim(),
             docs: uploadedDocs,
-            feedbacks: []
+            feedbacks: initFeedbacks
           }]);
           if (res.error) throw res.error;
           enterList();

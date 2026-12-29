@@ -101,6 +101,73 @@
     }
     [hidden] { display: none !important; }
   </style>
+  <!-- P5M SPDK: gaya -->
+  <style>
+.p5m{--bg:#f8faf5;--card:#fff;--ink:#191c19;--mute:#404942;--line:#bfc9c0;--soft:#f0f3ec;--pri:#004528;--onpri:#fff;--ok:#a8f6c6;--onok:#004528;--sar:#ffece3;--onsar:#884707;--info:#e3edf5;--oninfo:#2c4a61;--red:#ffdad6;--onred:#93000a;
+ color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:0 16px 32px;overflow-wrap:anywhere}
+.p5m *{box-sizing:border-box}.p5m [hidden]{display:none!important}
+.p5m h2,.p5m h3,.p5m strong,.p5m-big b{font-family:Outfit,Inter,system-ui,sans-serif}
+.p5m h2{font-size:22px;line-height:1.3;margin:0 0 8px;text-wrap:balance}.p5m h3{font-size:17px;line-height:1.35;margin:0 0 8px}
+.p5m p{margin:0 0 8px}.p5m strong{font-weight:600;font-size:17px;line-height:1.35}
+.p5m button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-align:left}
+.p5m button:disabled{opacity:.5;cursor:default}
+.p5m :focus-visible{outline:3px solid var(--oninfo);outline-offset:2px}
+.p5m-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.p5m-sub{color:var(--mute);font-size:14px}.p5m-k{display:block;color:var(--mute);font-size:13px}
+.p5m-card,.p5m-prog,.p5m-saran,.p5m-row,.p5m-uji{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.p5m-card,.p5m-prog,.p5m-saran{padding:16px;margin:0 0 12px}
+.p5m-prog-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.p5m-big{margin:8px 0!important}.p5m-big b{font-size:32px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.p5m-prog .p5m-sub{margin:8px 0 0}
+.p5m-bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.p5m-bar i{display:block;height:100%;background:var(--pri);border-radius:8px}
+.p5m-tabs{display:flex;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.p5m-tabs button{min-height:44px;padding:8px;white-space:nowrap;color:var(--mute);border-bottom:3px solid transparent;font-weight:500;font-size:14px}
+.p5m-tabs [aria-current]{color:var(--pri);border-color:var(--pri)}
+.p5m-notice{background:var(--info);color:var(--oninfo);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.p5m-saran{background:var(--ok);color:var(--onok);border-color:transparent}.p5m-saran .p5m-k{color:inherit}.p5m-saran .p5m-txt{margin:4px 0 12px}
+.p5m-acts{display:flex;flex-wrap:wrap;gap:8px}
+.p5m .p5m-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--pri);color:var(--onpri);font-weight:600;font-size:15px;text-align:center}
+.p5m .p5m-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.p5m .p5m-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--pri);font-weight:600;font-size:15px;padding:0}
+.p5m-prog-top .p5m-link{margin:-6px 0;flex:none}
+.p5m input,.p5m select,.p5m textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.p5m select{padding-right:40px}
+.p5m textarea{line-height:1.5;resize:vertical}.p5m ::placeholder{color:var(--mute);opacity:1}
+.p5m label{display:block;font-weight:600;margin:0 0 4px}.p5m h3 label{margin:0}
+.p5m-filter{display:grid;gap:8px;margin:16px 0 8px}
+.p5m-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}form .p5m-chips{margin-top:12px}
+.p5m .p5m-chip{min-height:44px;padding:8px 16px;border-radius:22px;background:var(--soft);font-size:15px;font-weight:500}
+.p5m .p5m-chip[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+.p5m-count{margin:0 0 8px}
+.p5m-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.p5m-row{display:flex;align-items:flex-start}
+.p5m .p5m-tick{flex:none;width:52px;height:56px;display:grid;place-items:center;padding:0}
+.p5m-tick .p5m-ic{width:28px;height:28px;padding:4px;border-radius:8px;border:2px solid var(--mute);color:transparent}
+.p5m-tick[aria-pressed=true] .p5m-ic{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.p5m-open{flex:1;min-width:0;display:block;padding:14px 14px 14px 0!important}.p5m-open:first-child{padding-left:14px!important}
+.p5m-open>strong,.p5m-open>.p5m-txt,.p5m-open>.p5m-sub{display:block}
+.p5m-open>.p5m-txt{font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.p5m-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;font-size:13px}.p5m-no{font-weight:600}
+.p5m-sk{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;background:var(--soft)}
+.p5m-sk-SP1,.p5m-sk-SP2,.p5m-sk-SP3{background:var(--sar);color:var(--onsar)}.p5m-sk-PHK{background:var(--red);color:var(--onred)}
+.p5m-own{color:var(--oninfo);background:var(--info);border-radius:6px;padding:1px 8px}
+.p5m-glrow{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}.p5m-glrow b{font-variant-numeric:tabular-nums}
+.p5m-resmi{border:2px solid var(--pri)}.p5m-read{font-size:18px}.p5m-sline{font-weight:500}.p5m-resmi>.p5m-sub:last-child{margin:0}
+.p5m-bukan{background:var(--info);color:var(--oninfo);border-color:transparent}
+.p5m-bukan ul{margin:0 0 8px;padding-left:20px;list-style:disc}.p5m li{margin-bottom:4px}
+.p5m textarea+.p5m-sub{min-height:21px;margin:4px 0 8px}
+.p5m-pre{white-space:pre-line}.p5m-ol{margin:0 0 8px;padding-left:24px;list-style:decimal}
+.p5m-lain+.p5m-lain{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.p5m-nav{display:flex;justify-content:space-between}
+.p5m-sticky{position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg)}.p5m-sticky .p5m-btn{width:100%;min-height:50px}
+.p5m-sec{margin-bottom:12px}.p5m-sec>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:4px}.p5m-sec b{font-variant-numeric:tabular-nums}
+.p5m-log{list-style:none;margin:0;padding:0}.p5m-log li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;margin:0;border-top:1px solid var(--soft);font-size:15px}.p5m-log time{flex:none;max-width:55%;text-align:right;color:var(--mute);font-size:14px}
+.p5m-done{background:var(--ok);color:var(--onok);border-color:transparent}
+.p5m-uji{padding:0 16px;margin-bottom:12px;border-style:dashed}.p5m-uji summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:500;font-size:15px}.p5m-uji .p5m-btn{margin-bottom:16px}
+.p5m-err{color:var(--onred);font-size:14px;min-height:21px;margin:4px 0 8px!important}
+.p5m-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;width:min(440px,calc(100% - 32px));display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 16px;font-size:15px;z-index:5}
+.p5m-toast button{min-height:44px;font-weight:600;text-decoration:underline;flex:none}
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 
@@ -233,6 +300,15 @@
           <p id="hero-breakdown" class="font-body text-body-sm opacity-90">0 berjalan · 0 akan berjalan · 0 selesai</p>
         </article>
       </section>
+
+      <button id="btn-open-p5m" type="button" class="w-full flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-lg text-light-primary shrink-0" aria-hidden="true">campaign</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-headline text-title-md text-light-on-surface">P5M SPDK</span>
+          <span class="block font-body text-body-sm text-light-on-surface-variant">Pilih aturan, baca materinya, lalu centang</span>
+        </span>
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+      </button>
 
       <section aria-label="Pencarian pekerjaan">
         <label class="relative flex items-center">
@@ -517,6 +593,454 @@
       </form>
     </div>
   </div>
+
+  <!-- VIEW 4: P5M SPDK -->
+  <section id="view-p5m" hidden class="min-h-screen w-full max-w-md mx-auto bg-light-surface">
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-sm mb-gutter-lg">
+      <button id="btn-p5m-back" type="button" aria-label="Kembali ke daftar pekerjaan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">P5M SPDK</h1>
+    </header>
+    <div id="p5m-root"></div>
+  </section>
+
+  <!-- P5M SPDK: menu -->
+  <script>
+/* Menu P5M dari SPDK. Mandiri: butuh window.SPDK dan window.MATERI.
+   P5M.mount(el, { store, user, isAdmin, demo })
+     store   : { watch(onAll, onError), save(key, doc) }  onAll({key: doc}, {confirmed:true|false})
+     user    : {key, name} = GL yang sedang masuk. Kosong = nama GL dipilih di layar (pratinjau).
+     isAdmin : tampilkan tab "Semua GL"
+     demo    : tampilkan alat uji reset
+   Satu dokumen per GL: {name, cycle, startedAt, reads:{no:{at}}, notes:{no:teks}, history:[{cycle,startedAt,finishedAt}], prev} */
+(function () {
+  "use strict";
+  var MAX_NOTE = 2000;
+
+  /* ---------- aturan data, tanpa tampilan ---------- */
+  function total() { return window.SPDK.aturan.length; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function norm(d, name) {
+    d = d && typeof d === "object" ? clone(d) : {};
+    var out = {
+      name: typeof d.name === "string" && d.name ? d.name : (name || "GL"),
+      cycle: d.cycle > 0 ? Math.floor(d.cycle) : 1,
+      startedAt: typeof d.startedAt === "string" ? d.startedAt : null,
+      reads: {}, notes: {},
+      history: Array.isArray(d.history) ? d.history : [],
+      prev: d.prev && typeof d.prev === "object" && d.prev.reads ? d.prev : null
+    };
+    window.SPDK.aturan.forEach(function (r) {
+      var n = r[0], x = d.reads && d.reads[n], t = d.notes && d.notes[n];
+      if (x) out.reads[n] = { at: typeof x.at === "string" ? x.at : null };
+      if (typeof t === "string" && t) out.notes[n] = t;
+    });
+    return out;
+  }
+  function count(s) { return Object.keys(s.reads).length; }
+  function tick(s, no, now) {
+    s = clone(s);
+    if (s.reads[no]) return { state: s, finished: false };
+    if (!count(s)) { s.startedAt = now; s.prev = null; }
+    s.reads[no] = { at: now };
+    if (count(s) < total()) return { state: s, finished: false };
+    s.prev = { reads: s.reads, startedAt: s.startedAt, last: no };
+    s.history = s.history.concat([{ cycle: s.cycle, startedAt: s.startedAt, finishedAt: now }]);
+    s.reads = {}; s.cycle += 1; s.startedAt = null;
+    return { state: s, finished: true };
+  }
+  function untick(s, no) {
+    s = clone(s);
+    delete s.reads[no];
+    if (!count(s)) s.startedAt = null;
+    return s;
+  }
+  function canUndoReset(s) { return !!s.prev && !count(s) && s.history.length > 0; }
+  function undoReset(s) {
+    if (!canUndoReset(s)) return s;
+    s = clone(s);
+    s.reads = s.prev.reads; delete s.reads[s.prev.last];
+    s.startedAt = count(s) ? s.prev.startedAt : null;
+    s.history.pop(); s.cycle = Math.max(1, s.cycle - 1); s.prev = null;
+    return s;
+  }
+  function setNote(s, no, text) {
+    s = clone(s);
+    text = String(text || "").trim().slice(0, MAX_NOTE);
+    if (text) s.notes[no] = text; else delete s.notes[no];
+    return s;
+  }
+  function keyOf(name) {
+    return String(name).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+
+  /* ---------- alat bantu tampilan ---------- */
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === "on") Object.keys(v).forEach(function (n) { e.addEventListener(n, v[n]); });
+      else if (k === "text") e.textContent = v;
+      else if (k === "cls") e.className = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    });
+    [].concat(kids || []).forEach(function (c) { if (c != null) e.append(c); });
+    return e;
+  }
+  var ICON = {
+    check: "M5 12.5l4.5 4.5L19 7.5", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7"
+  };
+  function icon(n) {
+    var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("class", "p5m-ic");
+    p.setAttribute("d", ICON[n]); s.append(p); return s;
+  }
+  var tz = { day: "numeric", month: "short", year: "numeric" };
+  function tgl(iso) {
+    var d = iso ? new Date(iso) : null;
+    return d && !isNaN(d) ? d.toLocaleDateString("id-ID", tz) : "-";
+  }
+  function sanksiPanjang(k) { var s = window.SPDK.sanksi[k]; return s[1] ? s[0] + ", " + s[1] : s[0]; }
+  function bagianOf(no) { return window.SPDK.bagian.filter(function (b) { return no >= b[2] && no <= b[3]; })[0]; }
+  function rule(no) { return window.SPDK.aturan[no - 1]; }
+  function saranTeks(no) {
+    var m = window.MATERI[no];
+    return m[0] + "\n\n" + m[1].map(function (p) { return "- " + p; }).join("\n") + "\n\nTanya tim: " + m[2];
+  }
+  var ls = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { v == null ? window.localStorage.removeItem(k) : window.localStorage.setItem(k, v); } catch (e) { /* tidak apa-apa */ } }
+  };
+
+  /* ---------- menu ---------- */
+  function mount(root, opt) {
+    var all = {}, ready = false, view = { tab: "daftar", no: null, gl: null };
+    var me = opt.user || null, f = { q: "", status: "belum", bagian: "" }, geser = 0;
+    var saving = {}, queued = {}, serverDocs = {}, live = null, listScroll = 0, toastTimer = null;
+
+    root.classList.add("p5m");
+    root.textContent = "";
+    var head = h("div", { cls: "p5m-head" }), notice = h("div", { cls: "p5m-notice", role: "status" }), body = h("div", { cls: "p5m-body" }),
+      toast = h("div", { cls: "p5m-toast", role: "status", hidden: true });
+    root.append(head, notice, body, toast);
+
+    if (!me) { var last = ls.get("p5m.gl"); if (last && keyOf(last)) me = { key: keyOf(last), name: last }; }
+
+    function st(key, name) { return norm(all[key], name); }
+    function mine() { return st(me.key, me.name); }
+
+    /* simpan: satu penulisan sekaligus per GL, isi terakhir yang menang */
+    function put(key, doc) {
+      all[key] = doc; refresh();
+      if (saving[key]) { queued[key] = doc; return; }
+      saving[key] = true;
+      Promise.resolve().then(function () { return opt.store.save(key, clone(doc)); }).then(function () {
+        saving[key] = false; setNotice("");
+        if (queued[key]) { var q = queued[key]; delete queued[key]; put(key, q); }
+      }, function () {
+        saving[key] = false; delete queued[key];
+        if (serverDocs[key]) all[key] = serverDocs[key]; else delete all[key];
+        setNotice("Perubahan terakhir belum tersimpan. Periksa sinyal, lalu ulangi centangnya."); refresh();
+      });
+    }
+    function setNotice(t) { notice.textContent = t; notice.hidden = !t; }
+    function say(text, label, fn) {
+      clearTimeout(toastTimer);
+      toast.textContent = ""; toast.hidden = false;
+      toast.append(h("span", { text: text }));
+      if (fn) toast.append(h("button", { type: "button", text: label, on: { click: function () { toast.hidden = true; fn(); } } }));
+      toastTimer = setTimeout(function () { toast.hidden = true; }, 7000);
+    }
+
+    function doTick(no) {
+      if (!ready) return;
+      var s = mine();
+      if (s.reads[no]) { put(me.key, untick(s, no)); say("Centang No. " + no + " dilepas.", "Batalkan", function () { doTick(no); }); return; }
+      var at = new Date().toISOString(), r = tick(s, no, at);
+      put(me.key, r.state);
+      if (r.finished) { view = { tab: "rekap", no: null, gl: null }; draw(); window.scrollTo(0, 0); }
+      else say("No. " + no + " sudah dibacakan.", "Batalkan", function () { var c = mine(); if (c.reads[no]) put(me.key, untick(c, no)); });
+    }
+
+    function badge(k) { return h("span", { cls: "p5m-sk p5m-sk-" + k, text: window.SPDK.sanksi[k][0] }); }
+    function bar(n, of, label) {
+      return h("div", { cls: "p5m-bar", role: "img", "aria-label": label }, h("i", { style: "width:" + (of ? 100 * n / of : 0) + "%" }));
+    }
+    function tickBtn(r, s) {
+      var on = !!s.reads[r[0]];
+      return h("button", {
+        type: "button", cls: "p5m-tick", "aria-pressed": on ? "true" : "false", "data-f": "t" + r[0], disabled: !ready,
+        "aria-label": "SPDK No. " + r[0] + (on ? ", sudah dibacakan. Lepas centang" : ", tandai sudah dibacakan"),
+        on: { click: function () { doTick(r[0]); } }
+      }, icon("check"));
+    }
+
+    /* ---- kepala dan tab ---- */
+    function drawHead() {
+      head.textContent = "";
+      if (!me) return;
+      var s = mine(), n = count(s);
+      head.append(h("section", { cls: "p5m-prog" }, [
+        h("div", { cls: "p5m-prog-top" }, [
+          h("div", {}, [h("span", { cls: "p5m-k", text: "GL" }), h("strong", { text: me.name })]),
+          opt.user ? null : h("button", { type: "button", cls: "p5m-link", "data-f": "ganti", text: "Ganti GL", on: { click: function () { me = null; ls.set("p5m.gl", null); view = { tab: "daftar", no: null, gl: null }; draw(); } } })
+        ]),
+        h("p", { cls: "p5m-big" }, [h("b", { text: String(n) }), " dari " + total() + " SPDK dibacakan"]),
+        bar(n, total(), n + " dari " + total()),
+        h("p", { cls: "p5m-sub", text: "Putaran " + s.cycle + ". " + (n ? "Sisa " + (total() - n) + ", lalu mulai lagi dari nol." : "Belum ada yang dibacakan di putaran ini.") })
+      ]));
+      if (view.no) return;
+      var tabs = [["daftar", "Pilih SPDK"], ["rekap", "Rekap saya"]];
+      if (opt.isAdmin) tabs.push(["semua", "Semua GL"]);
+      tabs.push(["sanksi", "Sanksi"]);
+      head.append(h("nav", { cls: "p5m-tabs", "aria-label": "Menu P5M" }, tabs.map(function (t) {
+        return h("button", { type: "button", "data-f": "tab" + t[0], "aria-current": view.tab === t[0] ? "page" : null, text: t[1], on: { click: function () { view = { tab: t[0], no: null, gl: null }; draw(); } } });
+      })));
+    }
+
+    /* ---- layar nama GL (pratinjau) ---- */
+    function vNama() {
+      var inp = h("input", { id: "p5m-nama", type: "text", maxlength: "60", autocomplete: "off", placeholder: "Nama GL" });
+      var err = h("p", { cls: "p5m-err", role: "alert" }), box = h("div", { cls: "p5m-chips" });
+      function go(name) { me = { key: keyOf(name), name: name }; ls.set("p5m.gl", name); view = { tab: "daftar", no: null, gl: null }; draw(); }
+      var form = h("form", { cls: "p5m-card", on: { submit: function (e) {
+        e.preventDefault(); var v = inp.value.trim().replace(/\s+/g, " ");
+        if (!keyOf(v)) { err.textContent = "Tulis nama GL dulu."; inp.focus(); return; }
+        var k = keyOf(v); go(all[k] ? st(k).name : v);
+      } } }, [
+        h("h2", { text: "Siapa yang memimpin P5M?" }),
+        h("p", { cls: "p5m-sub", text: "Tiap GL punya centang, rekap, dan putarannya sendiri." }),
+        h("label", { "for": "p5m-nama", text: "Nama GL" }), inp, err,
+        h("button", { type: "submit", cls: "p5m-btn", text: "Mulai" }), box
+      ]);
+      body.append(form);
+      return function () {
+        box.textContent = "";
+        var ks = Object.keys(all).sort();
+        if (!ks.length) return;
+        box.append(h("span", { cls: "p5m-sub", text: "Sudah pernah dipakai:" }));
+        ks.forEach(function (k) { var n = st(k).name; box.append(h("button", { type: "button", cls: "p5m-chip", "data-f": "gl" + k, text: n, on: { click: function () { go(n); } } })); });
+      };
+    }
+
+    /* ---- daftar ---- */
+    function vDaftar() {
+      var saran = h("div"), hitung = h("p", { cls: "p5m-sub p5m-count", role: "status" }), list = h("ul", { cls: "p5m-list" }), stat = h("div", { cls: "p5m-chips", role: "group", "aria-label": "Status" });
+      var q = h("input", { type: "search", id: "p5m-q", placeholder: "Cari nomor, topik, atau isi", "aria-label": "Cari SPDK", autocomplete: "off", on: { input: function () { f.q = q.value; isi(); } } });
+      q.value = f.q;
+      var sel = h("select", { "aria-label": "Bagian SPDK", on: { change: function () { f.bagian = sel.value; isi(); } } }, [h("option", { value: "", text: "Semua bagian" })].concat(window.SPDK.bagian.map(function (b) { return h("option", { value: b[0], text: b[0] + ". " + b[1] }); })));
+      sel.value = f.bagian;
+      if (opt.demo) body.append(alatUji());
+      body.append(saran, h("div", { cls: "p5m-filter" }, [q, sel, stat]), hitung, list);
+
+      function isi() {
+        var s = mine(), words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+        var c = { belum: total() - count(s), sudah: count(s), semua: total() };
+        stat.textContent = "";
+        [["belum", "Belum"], ["sudah", "Sudah"], ["semua", "Semua"]].forEach(function (x) {
+          stat.append(h("button", { type: "button", cls: "p5m-chip", "data-f": "s" + x[0], "aria-pressed": f.status === x[0] ? "true" : "false", text: x[1] + " " + c[x[0]], on: { click: function () { f.status = x[0]; isi(); keep("s" + x[0]); } } }));
+        });
+        var rows = window.SPDK.aturan.filter(function (r) {
+          var on = !!s.reads[r[0]];
+          if (f.status === "belum" && on || f.status === "sudah" && !on) return false;
+          if (f.bagian && bagianOf(r[0])[0] !== f.bagian) return false;
+          if (!words.length) return true;
+          if (words.length === 1 && /^\d+$/.test(words[0])) return String(r[0]) === words[0];
+          var t = (r[1] + " " + r[2] + " " + saranTeks(r[0]) + " " + (s.notes[r[0]] || "")).toLowerCase();
+          return words.every(function (w) { return t.indexOf(w) >= 0; });
+        });
+        hitung.textContent = rows.length ? rows.length + " aturan" : (f.status === "belum" && c.belum === 0 ? "Semua sudah dibacakan." : "Tidak ada aturan yang cocok. Coba kata lain atau pilih Semua.");
+        list.textContent = "";
+        rows.forEach(function (r) {
+          var x = s.reads[r[0]];
+          list.append(h("li", { cls: x ? "p5m-row is-on" : "p5m-row" }, [
+            tickBtn(r, s),
+            h("button", { type: "button", cls: "p5m-open", "data-f": "o" + r[0], on: { click: function () { buka(r[0]); } } }, [
+              h("span", { cls: "p5m-meta" }, [h("span", { cls: "p5m-no", text: "No. " + r[0] }), badge(r[3]), s.notes[r[0]] ? h("span", { cls: "p5m-own", text: "Ada materi Anda" }) : null]),
+              h("strong", { text: r[1] }), h("span", { cls: "p5m-txt", text: r[2] }),
+              x ? h("span", { cls: "p5m-sub", text: "Dibacakan " + tgl(x.at) }) : null
+            ])
+          ]));
+        });
+        saran.textContent = "";
+        var sisa = window.SPDK.aturan.filter(function (r) { return !s.reads[r[0]]; });
+        if (sisa.length && !words.length) {
+          var hari = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), r = sisa[(hari * 7 + geser) % sisa.length];
+          saran.append(h("section", { cls: "p5m-saran" }, [
+            h("span", { cls: "p5m-k", text: "Saran untuk P5M hari ini" }),
+            h("strong", { text: "No. " + r[0] + ". " + r[1] }), h("p", { cls: "p5m-txt", text: r[2] }),
+            h("div", { cls: "p5m-acts" }, [
+              h("button", { type: "button", cls: "p5m-btn", "data-f": "saran", text: "Buka materinya", on: { click: function () { buka(r[0]); } } }),
+              sisa.length > 1 ? h("button", { type: "button", cls: "p5m-btn p5m-ghost", "data-f": "geser", text: "Ganti saran", on: { click: function () { geser += 1; isi(); keep("geser"); } } }) : null
+            ])
+          ]));
+        }
+      }
+      return isi;
+    }
+    function buka(no) { if (!view.no) listScroll = window.scrollY; view = { tab: "daftar", no: no, gl: null }; draw(); window.scrollTo(0, 0); }
+    function kembali() { view = { tab: "daftar", no: null, gl: null }; draw(); window.scrollTo(0, listScroll); }
+
+    /* ---- satu aturan ---- */
+    function vAturan(no) {
+      var r = rule(no), b = bagianOf(no), m = window.MATERI[no], dk = "p5m.draf." + me.key + "." + no;
+      var lain = h("div"), aksi = h("div", { cls: "p5m-sticky" }), info = h("p", { cls: "p5m-sub", role: "status" });
+      var ta = h("textarea", { id: "p5m-note", rows: "6", maxlength: String(MAX_NOTE), placeholder: "Tulis contoh di area Anda, kejadian yang pernah ada, atau pesan khusus untuk tim.", on: { input: function () { ls.set(dk, ta.value); info.textContent = "Belum disimpan"; } } });
+      var draf = ls.get(dk), saved = mine().notes[no] || "";
+      ta.value = draf != null ? draf : saved;
+      if (draf != null && draf !== saved) info.textContent = "Belum disimpan";
+      body.append(
+        h("button", { type: "button", cls: "p5m-link p5m-back", "data-f": "back", on: { click: kembali } }, [icon("back"), "Daftar SPDK"]),
+        h("p", { cls: "p5m-sub", text: "Bagian " + b[0] + ". " + b[1] }), h("h2", { text: "No. " + no + ". " + r[1] }),
+        h("section", { cls: "p5m-card p5m-resmi" }, [
+          h("h3", { text: "Bunyi SPDK No. " + no }), h("p", { cls: "p5m-read", text: r[2] }),
+          h("p", { cls: "p5m-sline" }, [badge(r[3]), " Sanksi: " + sanksiPanjang(r[3])]),
+          h("p", { cls: "p5m-sub", text: window.SPDK.dokumen })
+        ]),
+        h("section", { cls: "p5m-card p5m-bukan" }, [
+          h("h3", { text: "Saran materi (bukan isi SPDK)" }), h("p", { text: m[0] }),
+          h("ul", {}, m[1].map(function (p) { return h("li", { text: p }); })),
+          h("p", {}, [h("b", { text: "Tanya tim: " }), m[2]])
+        ]),
+        h("section", { cls: "p5m-card" }, [
+          h("h3", {}, h("label", { "for": "p5m-note", text: "Materi Anda sendiri" })), ta, info,
+          h("div", { cls: "p5m-acts" }, [
+            h("button", { type: "button", cls: "p5m-btn", text: "Simpan materi", on: { click: function () {
+              if (!ready) return; ls.set(dk, null); put(me.key, setNote(mine(), no, ta.value));
+              info.textContent = ta.value.trim() ? "Disimpan. GL lain bisa melihatnya." : "Materi Anda dikosongkan.";
+            } } }),
+            h("button", { type: "button", cls: "p5m-btn p5m-ghost", text: "Salin dari saran", on: { click: function () {
+              ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + saranTeks(no); ta.value = ta.value.slice(0, MAX_NOTE); ls.set(dk, ta.value); info.textContent = "Belum disimpan"; ta.focus();
+            } } })
+          ])
+        ]), lain,
+        h("div", { cls: "p5m-nav" }, [
+          no > 1 ? h("button", { type: "button", cls: "p5m-link", "data-f": "prev", on: { click: function () { buka(no - 1); } } }, [icon("back"), "No. " + (no - 1)]) : h("span"),
+          no < total() ? h("button", { type: "button", cls: "p5m-link", "data-f": "next", on: { click: function () { buka(no + 1); } } }, ["No. " + (no + 1), icon("next")]) : h("span")
+        ]), aksi);
+      return function () {
+        var s = mine(), x = s.reads[no];
+        aksi.textContent = "";
+        aksi.append(h("button", { type: "button", cls: x ? "p5m-btn p5m-ghost" : "p5m-btn", "data-f": "aksi", disabled: !ready, on: { click: function () { doTick(no); } } }, x ? ["Lepas centang, dibacakan " + tgl(x.at)] : [icon("check"), "Tandai sudah dibacakan"]));
+        if (ls.get(dk) == null && document.activeElement !== ta && ta.value.trim() !== (s.notes[no] || "")) ta.value = s.notes[no] || "";
+        lain.textContent = "";
+        var o = Object.keys(all).filter(function (k) { return k !== me.key && st(k).notes[no]; }).sort();
+        if (o.length) lain.append(h("section", { cls: "p5m-card" }, [h("h3", { text: "Materi dari GL lain" })].concat(o.map(function (k) { return h("div", { cls: "p5m-lain" }, [h("strong", { text: st(k).name }), h("p", { cls: "p5m-pre", text: st(k).notes[no] })]); }))));
+      };
+    }
+
+    /* ---- rekap ---- */
+    function rekapInto(box, key, name, own) {
+      var s = st(key, name), n = count(s);
+      if (own && canUndoReset(s)) box.append(h("section", { cls: "p5m-card p5m-done" }, [
+        h("h2", { text: "Putaran " + (s.cycle - 1) + " selesai" }),
+        h("p", { text: "Semua " + total() + " SPDK sudah dibacakan. Centangnya mulai lagi dari nol untuk putaran " + s.cycle + "." }),
+        h("button", { type: "button", cls: "p5m-btn p5m-ghost", "data-f": "undo", disabled: !ready, text: "Batalkan centang terakhir", on: { click: function () { put(me.key, undoReset(mine())); } } })
+      ]));
+      box.append(h("section", { cls: "p5m-card" }, [h("h3", { text: "Per bagian, putaran " + s.cycle })].concat(window.SPDK.bagian.map(function (b) {
+        var k = 0, of = b[3] - b[2] + 1; for (var i = b[2]; i <= b[3]; i++) if (s.reads[i]) k++;
+        return h("div", { cls: "p5m-sec" }, [h("div", {}, [h("span", { text: b[0] + ". " + b[1] }), h("b", { text: k + "/" + of })]), bar(k, of, k + " dari " + of)]);
+      }))));
+      var done = Object.keys(s.reads).map(Number).sort(function (a, b) { return String(s.reads[b].at).localeCompare(String(s.reads[a].at)) || a - b; });
+      box.append(h("section", { cls: "p5m-card" }, [h("h3", { text: "Sudah dibacakan (" + n + ")" }),
+        n ? h("ul", { cls: "p5m-log" }, done.map(function (no) { return h("li", {}, [h("span", { text: "No. " + no + ". " + rule(no)[1] }), h("time", { text: tgl(s.reads[no].at) })]); })) : h("p", { cls: "p5m-sub", text: "Belum ada di putaran ini." })]));
+      if (s.history.length) box.append(h("section", { cls: "p5m-card" }, [h("h3", { text: "Putaran selesai (" + s.history.length + ")" }), h("ul", { cls: "p5m-log" }, s.history.slice().reverse().map(function (x) { return h("li", {}, [h("span", { text: "Putaran " + x.cycle }), h("time", { text: tgl(x.startedAt) + " sampai " + tgl(x.finishedAt) })]); }))]));
+    }
+    function vRekap() { var box = h("div"); body.append(box); return function () { box.textContent = ""; rekapInto(box, me.key, me.name, true); }; }
+
+    function vSemua() {
+      var box = h("div"); body.append(box);
+      return function () {
+        box.textContent = "";
+        if (view.gl) {
+          box.append(h("button", { type: "button", cls: "p5m-link p5m-back", "data-f": "back", on: { click: function () { view.gl = null; draw(); } } }, [icon("back"), "Semua GL"]), h("h2", { text: st(view.gl).name }));
+          rekapInto(box, view.gl, null, false); return;
+        }
+        var ks = Object.keys(all).sort(function (a, b) { return st(a).name.localeCompare(st(b).name, "id"); });
+        if (!ks.length) { box.append(h("p", { cls: "p5m-sub", text: "Belum ada GL yang mencentang." })); return; }
+        box.append(h("ul", { cls: "p5m-list" }, ks.map(function (k) {
+          var s = st(k), n = count(s), last = Object.keys(s.reads).map(function (x) { return s.reads[x].at || ""; }).sort().pop() || (s.history.length ? s.history[s.history.length - 1].finishedAt : "");
+          return h("li", { cls: "p5m-row" }, h("button", { type: "button", cls: "p5m-open", "data-f": "g" + k, on: { click: function () { view.gl = k; draw(); window.scrollTo(0, 0); } } }, [
+            h("span", { cls: "p5m-glrow" }, [h("strong", { text: s.name }), h("b", { text: n + "/" + total() })]), bar(n, total(), n + " dari " + total()),
+            h("span", { cls: "p5m-sub", text: "Putaran " + s.cycle + ", terakhir membacakan " + tgl(last) })
+          ]));
+        })));
+      };
+    }
+    function vSanksi() {
+      body.append(h("section", { cls: "p5m-card p5m-resmi" }, [
+        h("h3", { text: "Penjelasan sanksi pelanggaran" }), h("ol", { cls: "p5m-ol" }, window.SPDK.penjelasan.map(function (t) { return h("li", { cls: "p5m-pre", text: t }); })), h("p", { cls: "p5m-sub", text: window.SPDK.dokumen })
+      ]));
+      return function () {};
+    }
+
+    /* ---- alat uji, hanya di pratinjau ---- */
+    function alatUji() {
+      return h("details", { cls: "p5m-uji" }, [
+        h("summary", { text: "Coba resetnya tanpa mencentang 88 kali" }),
+        h("p", { cls: "p5m-sub", text: "Ini berpindah ke \"GL Contoh\" dengan 87 aturan sudah tercentang. Centang satu yang tersisa untuk melihat rekapnya kembali ke nol." }),
+        h("button", { type: "button", cls: "p5m-btn p5m-ghost", "data-f": "uji", disabled: !ready, text: "Isi 87 centang di GL Contoh", on: { click: function () {
+          if (!ready) return;
+          me = { key: "gl-contoh", name: "GL Contoh" }; ls.set("p5m.gl", me.name);
+          var s = norm(all[me.key], me.name), now = new Date().toISOString();
+          s.reads = {}; s.prev = null; s.startedAt = now;
+          for (var i = 1; i < total(); i++) s.reads[i] = { at: now };
+          f = { q: "", status: "belum", bagian: "" }; put(me.key, s); draw(); window.scrollTo(0, 0);
+        } } })
+      ]);
+    }
+
+    function keep(k) { if (!k) return; var e = [].filter.call(root.querySelectorAll("[data-f]"), function (x) { return x.getAttribute("data-f") === k; })[0]; if (e) e.focus({ preventScroll: true }); }
+    function refresh() {
+      var a = document.activeElement, k = a && root.contains(a) ? a.getAttribute("data-f") : null;
+      drawHead(); if (live) live(); keep(k);
+    }
+    function draw() {
+      body.textContent = ""; toast.hidden = true; live = null;
+      live = !me ? vNama() : view.no ? vAturan(view.no) : view.tab === "rekap" ? vRekap() : view.tab === "semua" && opt.isAdmin ? vSemua() : view.tab === "sanksi" ? vSanksi() : vDaftar();
+      refresh();
+    }
+
+    setNotice("Memuat centang yang tersimpan...");
+    var slow = setTimeout(function () { if (!ready) setNotice("Data belum bisa dimuat. Aturan tetap bisa dibaca, centang menunggu sinyal."); }, 10000);
+    draw();
+    opt.store.watch(function (docs, meta) {
+      serverDocs = docs;
+      var nextAll = {};
+      Object.keys(docs).forEach(function (k) { nextAll[k] = docs[k]; });
+      Object.keys(saving).forEach(function (k) { if (saving[k] && all[k]) nextAll[k] = all[k]; });
+      all = nextAll;
+      if (meta && meta.confirmed && !ready) { ready = true; clearTimeout(slow); setNotice(""); var u = root.querySelector("[data-f=uji]"); if (u) u.disabled = false; }
+      refresh();
+    }, function () { clearTimeout(slow); ready = false; setNotice("Sambungan ke data terputus. Muat ulang halaman untuk mencentang lagi."); refresh(); });
+  }
+
+  /* ---------- penyimpanan ---------- */
+  function localStore() {
+    var K = "p5m.data", mem = {}, cb = null;
+    try { mem = JSON.parse(ls.get(K) || "{}") || {}; } catch (e) { mem = {}; }
+    return {
+      watch: function (fn) { cb = fn; fn(clone(mem), { confirmed: true }); },
+      save: function (k, d) { mem[k] = d; ls.set(K, JSON.stringify(mem)); if (cb) cb(clone(mem), { confirmed: true }); return Promise.resolve(); }
+    };
+  }
+  function dbStore(db) {
+    return {
+      watch: function (fn, err) {
+        db.collection("p5m").onSnapshot(function (q) {
+          var o = {}; q.docs.forEach(function (d) { if (d.exists) o[d.id] = d.data(); });
+          fn(o, { confirmed: !q.metadata.fromCache });
+        }, err);
+      },
+      save: function (k, d) { return db.doc("p5m/" + k).set(d); }
+    };
+  }
+  window.P5M = { mount: mount, localStore: localStore, dbStore: dbStore, _: { norm: norm, tick: tick, untick: untick, undoReset: undoReset, canUndoReset: canUndoReset, setNote: setNote, keyOf: keyOf, count: count } };
+})();
+  </script>
 
   <script>
     (function () {
@@ -833,6 +1357,8 @@
         viewLogin.hidden = name !== 'login';
         viewList.hidden = name !== 'list';
         viewCreate.hidden = name !== 'create';
+        document.getElementById('view-p5m').hidden = name !== 'p5m';
+        if (name !== 'p5m') closeP5M();
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
@@ -1576,6 +2102,87 @@
           elBtnSubmitCreate.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span><span>Simpan Pekerjaan</span>';
         }
       });
+
+      // =========================================================
+      // P5M SPDK (tabel Supabase: p5m_konten dan p5m_rekap)
+      // =========================================================
+      var p5mStop = null;
+      var p5mTurn = 0;
+
+      function closeP5M() {
+        p5mTurn++;
+        if (p5mStop) { p5mStop(); p5mStop = null; }
+        document.getElementById('p5m-root').textContent = '';
+      }
+
+      function p5mStore() {
+        var onData = null, onFail = null, channel = null, asked = 0, shown = 0, loaded = false;
+        async function fetchAll() {
+          var turn = ++asked;
+          var res = await db.from('p5m_rekap').select('gl_key, data');
+          if (turn < shown) return;
+          if (res.error) { if (!loaded && onFail) onFail(res.error); return; }
+          shown = turn;
+          loaded = true;
+          var all = {};
+          (res.data || []).forEach(function (r) { all[r.gl_key] = r.data; });
+          if (onData) onData(all, { confirmed: true });
+        }
+        return {
+          watch: function (fn, err) {
+            onData = fn;
+            onFail = err;
+            fetchAll();
+            channel = db.channel('p5m-realtime')
+              .on('postgres_changes', { event: '*', schema: 'public', table: 'p5m_rekap' }, fetchAll)
+              .subscribe();
+          },
+          save: async function (key, doc) {
+            var res = await db.from('p5m_rekap').upsert({ gl_key: key, data: doc, updated_at: new Date().toISOString() });
+            if (res.error) throw res.error;
+            setTimeout(fetchAll, 0);
+          },
+          stop: function () { onData = null; onFail = null; if (channel) db.removeChannel(channel); }
+        };
+      }
+
+      async function openP5M() {
+        if (!session || !db) return;
+        showView('p5m');
+        var turn = p5mTurn;
+        var root = document.getElementById('p5m-root');
+        var info = document.createElement('p');
+        info.className = 'px-page-margin font-body text-body-md text-light-on-surface-variant';
+        info.setAttribute('role', 'status');
+        info.textContent = 'Memuat SPDK...';
+        root.appendChild(info);
+        if (!window.SPDK) {
+          var res = null;
+          try { res = await db.from('p5m_konten').select('data').eq('id', 'spdk').maybeSingle(); } catch (e) { res = null; }
+          if (res && !res.error && res.data) {
+            window.SPDK = res.data.data.spdk;
+            window.MATERI = res.data.data.materi;
+          }
+        }
+        if (turn !== p5mTurn) return; // sudah pindah layar
+        if (!window.SPDK) {
+          info.textContent = 'SPDK belum bisa dimuat. Periksa sinyal, lalu kembali dan buka lagi.';
+          return;
+        }
+        root.textContent = '';
+        var el = document.createElement('div');
+        root.appendChild(el);
+        var store = p5mStore();
+        p5mStop = store.stop;
+        window.P5M.mount(el, {
+          store: store,
+          user: { key: window.P5M._.keyOf(session.name), name: session.name },
+          isAdmin: session.role === 'admin'
+        });
+      }
+
+      document.getElementById('btn-open-p5m').addEventListener('click', openP5M);
+      document.getElementById('btn-p5m-back').addEventListener('click', enterList);
 
       // Init
       loadPicDirectory();

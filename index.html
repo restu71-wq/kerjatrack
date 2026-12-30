@@ -1514,7 +1514,7 @@ body{background:var(--latar)}
       async function loadPicDirectory() {
         if (!db) return;
         try {
-          var res = await db.from('app_users').select('username, jabatan, role').eq('role', 'user');
+          var res = await db.rpc('daftar_pengguna');
           if (!res.error && Array.isArray(res.data) && res.data.length > 0) {
             knownPics = res.data.map(function (u) { return u.username; });
             picTermuat = true;
@@ -1549,6 +1549,27 @@ body{background:var(--latar)}
           });
         }
         return uploaded;
+      }
+
+      // Dokumen terkunci. Setelah masuk, tiap kali dibuka dibuatkan alamat sementara yang berlaku 10 menit.
+      function jalurDokumen(doc) {
+        if (doc.path) return doc.path;
+        var m = /\/storage\/v1\/object\/(?:public|sign)\/task-docs\/([^?#]+)/.exec(doc.url || '');
+        if (!m || doc.url.indexOf(CLEAN_URL + '/') !== 0) return '';
+        try { return decodeURIComponent(m[1]); } catch (e) { return ''; }
+      }
+      async function bukaDokumen(doc) {
+        var tab = window.open('', '_blank');
+        if (tab) tab.opener = null;
+        var res;
+        try { res = await db.storage.from('task-docs').createSignedUrl(jalurDokumen(doc), 600); } catch (err) { res = { error: err }; }
+        if (res.error || !res.data) {
+          if (tab) tab.close();
+          beriTahu('Dokumen belum bisa dibuka: ' + ((res.error && res.error.message) || 'periksa koneksi internet.'), true);
+          return;
+        }
+        if (tab) tab.location.href = res.data.signedUrl;
+        else window.location.href = res.data.signedUrl;
       }
 
       function renderPicSelector(selectedArr, boxEl, countEl, chipsEl) {
@@ -1646,12 +1667,20 @@ body{background:var(--latar)}
         });
       }
 
-      // Ganti password untuk akun PIC. Password lama dicek oleh fungsi ganti_password di database.
-      function gantiSandi() {
-        if (!session || session.role !== 'user') return;
-        var nama = session.name;
-        return bukaKotak('<h2 id="kt-judul">Ganti password</h2><p class="kt-nama">' + escapeHtml(nama) + '</p><form class="kt-sandi" novalidate>' +
-          '<label>Password lama<input type="password" name="lama" autocomplete="current-password"></label>' +
+      function pesanSandi(err) {
+        var k = err && err.code;
+        if (k === 'same_password') return 'Password baru masih sama dengan yang lama.';
+        if (k === 'weak_password') return 'Password baru terlalu mudah ditebak. Pakai yang lebih panjang, campur huruf dan angka.';
+        if (k === 'over_request_rate_limit') return 'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.';
+        return 'Password belum diganti: ' + ((err && err.message) || 'periksa koneksi internet.');
+      }
+
+      // Ganti password. Dengan sandiSementara: wajib, dibuka saat masuk pertama kali. Hasilnya true kalau sudah diganti.
+      function gantiSandi(nama, sandiSementara) {
+        var wajib = typeof sandiSementara === 'string';
+        return bukaKotak('<h2 id="kt-judul">' + (wajib ? 'Buat password baru' : 'Ganti password') + '</h2><p class="kt-nama">' + escapeHtml(nama) + '</p>' +
+          (wajib ? '<p>Anda masuk dengan password sementara. Buat password Anda sendiri dulu.</p>' : '') + '<form class="kt-sandi" novalidate>' +
+          (wajib ? '' : '<label>Password lama<input type="password" name="lama" autocomplete="current-password"></label>') +
           '<label>Password baru<input type="password" name="baru" autocomplete="new-password" placeholder="Minimal 8 karakter"></label>' +
           '<label>Ulangi password baru<input type="password" name="ulang" autocomplete="new-password"></label>' +
           '<label class="lihat"><input type="checkbox" name="lihat">Tampilkan password</label>' +
@@ -1659,33 +1688,41 @@ body{background:var(--latar)}
           '<div class="kt-tombol"><button type="button" class="batal">Batal</button><button type="submit" class="ya">Simpan</button></div></form>', function (lapis, tutup) {
           var f = lapis.querySelector('form'), i = f.elements, g = lapis.querySelector('.galat'), ya = lapis.querySelector('.ya');
           function salah(teks, isian) { g.textContent = teks; g.hidden = false; if (isian) isian.focus(); }
-          i.lihat.addEventListener('change', function () { [i.lama, i.baru, i.ulang].forEach(function (x) { x.type = i.lihat.checked ? 'text' : 'password'; }); });
+          i.lihat.addEventListener('change', function () { [i.lama, i.baru, i.ulang].forEach(function (x) { if (x) x.type = i.lihat.checked ? 'text' : 'password'; }); });
           f.addEventListener('submit', async function (e) {
             e.preventDefault();
             if (ya.disabled) return;
             g.hidden = true;
-            if (!i.lama.value) return salah('Isi password lama dulu.', i.lama);
+            var lama = wajib ? sandiSementara : i.lama.value;
+            if (!lama) return salah('Isi password lama dulu.', i.lama);
             if (i.baru.value.length < 8) return salah('Password baru minimal 8 karakter.', i.baru);
-            if (i.baru.value === i.lama.value) return salah('Password baru masih sama dengan yang lama.', i.baru);
+            if (i.baru.value === lama) return salah('Password baru masih sama dengan yang lama.', i.baru);
             if (i.ulang.value !== i.baru.value) return salah('Ulangan password baru tidak sama.', i.ulang);
             ya.disabled = true;
             ya.textContent = 'Menyimpan...';
             try {
-              var res = await db.rpc('ganti_password', { p_username: nama, p_lama: i.lama.value, p_baru: i.baru.value });
-              if (res.error) salah(res.error.code === 'PGRST202' ? 'Ganti password belum diaktifkan di database. Hubungi Admin Monitoring.' : 'Password belum diganti: ' + res.error.message);
-              else if (res.data !== true) salah('Password lama salah.', i.lama);
-              else { tutup(true); beriTahu('Password sudah diganti. Pakai yang baru saat masuk berikutnya.'); }
+              // Password lama dicek oleh server, bukan di halaman ini
+              var cek = wajib ? { error: null } : await db.auth.signInWithPassword({ email: emailAkun(nama), password: lama });
+              if (cek.error) {
+                if (cek.error.code === 'invalid_credentials') salah('Password lama salah.', i.lama);
+                else salah(pesanSandi(cek.error));
+              } else {
+                var res = await db.auth.updateUser({ password: i.baru.value, current_password: lama, data: { wajib_ganti: false } });
+                if (res.error) salah(pesanSandi(res.error), i.baru);
+                else { tutup(true); beriTahu('Password sudah diganti. Pakai yang baru saat masuk berikutnya.'); }
+              }
             } catch (err) {
               salah('Password belum diganti. Periksa koneksi internet, lalu coba lagi.');
             }
             ya.disabled = false;
             ya.textContent = 'Simpan';
           });
-          i.lama.focus();
+          (wajib ? i.baru : i.lama).focus();
         });
       }
-      document.getElementById('btn-sandi').addEventListener('click', gantiSandi);
-      document.getElementById('btn-sandi-hp').addEventListener('click', gantiSandi);
+      function bukaGantiSandi() { if (session) gantiSandi(session.name); }
+      document.getElementById('btn-sandi').addEventListener('click', bukaGantiSandi);
+      document.getElementById('btn-sandi-hp').addEventListener('click', bukaGantiSandi);
 
       // Alasan pending disimpan sebagai satu teks: "Menunggu part", "Menunggu part: rincian", atau teks bebas untuk Lainnya.
       var ALASAN = ['Menunggu part', 'Menunggu vendor', 'Menunggu persetujuan'];
@@ -1826,6 +1863,30 @@ body{background:var(--latar)}
         showLoginError('Hubungi Admin Monitoring untuk mengatur ulang kata sandi akun Anda.');
       });
 
+      // Login diperiksa server Supabase. "Email" ini hanya kunci dari nama akun, bukan alamat sungguhan.
+      function emailAkun(nama) { return window.P5M._.keyOf(nama) + '@kerjatrack.invalid'; }
+
+      // Peran dan jabatan dibaca dari database, bukan dari simpanan di perangkat
+      async function profilSaya(user) {
+        var res = await db.from('app_users').select('username, role, jabatan').eq('auth_id', user.id).maybeSingle();
+        if (res.error) throw res.error;
+        return res.data ? { role: res.data.role, name: res.data.username, jabatan: res.data.jabatan } : null;
+      }
+
+      function keluar(pesan) {
+        if (realtimeChannel && db) { db.removeChannel(realtimeChannel); realtimeChannel = null; }
+        session = null;
+        saveSession(null);
+        tasks = [];
+        closeDrawer();
+        document.querySelectorAll('.kt-lapis .batal').forEach(function (b) { b.click(); });
+        document.getElementById('pic-select').value = '';
+        elPassword.value = '';
+        elTaskList.innerHTML = '';
+        showView('login');
+        if (pesan) showLoginError(pesan);
+      }
+
       document.getElementById('login-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!db) {
@@ -1846,20 +1907,26 @@ body{background:var(--latar)}
         elAuthFeedback.hidden = true;
 
         try {
-          var res = await db
-            .from('app_users')
-            .select('username, role, password, jabatan')
-            .eq('username', username)
-            .eq('role', loginRole)
-            .maybeSingle();
-
-          if (res.error) throw res.error;
-          if (!res.data || res.data.password !== pwd) {
-            showLoginError('Nama akun atau kata sandi salah.');
+          var res = await db.auth.signInWithPassword({ email: emailAkun(username), password: pwd });
+          if (res.error) {
+            if (res.error.code === 'invalid_credentials') showLoginError('Nama akun atau kata sandi salah.');
+            else if (res.error.code === 'over_request_rate_limit') showLoginError('Terlalu banyak percobaan masuk. Tunggu beberapa menit, lalu coba lagi.');
+            else throw res.error;
+            return;
+          }
+          var profil = await profilSaya(res.data.user);
+          if (!profil || profil.role !== loginRole) {
+            await db.auth.signOut({ scope: 'local' });
+            showLoginError(profil ? 'Nama akun atau kata sandi salah.' : 'Akun ini sudah tidak aktif. Hubungi Admin Monitoring.');
+            return;
+          }
+          if ((res.data.user.user_metadata || {}).wajib_ganti && !(await gantiSandi(profil.name, pwd))) {
+            await db.auth.signOut({ scope: 'local' });
+            showLoginError('Password sementara harus diganti dulu sebelum KerjaTrack bisa dibuka.');
             return;
           }
 
-          session = { role: res.data.role, name: res.data.username, jabatan: res.data.jabatan };
+          session = profil;
           saveSession(session);
           elPassword.value = '';
           enterList();
@@ -1925,7 +1992,7 @@ body{background:var(--latar)}
         if (!session) { showView('login'); return; }
         var isPic = session.role === 'user';
         elSessionLabel.innerHTML = escapeHtml(session.name) + '<small>' + (isPic ? escapeHtml(session.jabatan || 'PIC') : 'Admin') + '</small>';
-        document.getElementById('btn-sandi').hidden = document.getElementById('btn-sandi-hp').hidden = !isPic;
+        document.getElementById('btn-sandi').hidden = document.getElementById('btn-sandi-hp').hidden = false;
         document.getElementById('session-label-hp').textContent = (isPic ? 'PIC: ' : 'Admin: ') + session.name;
         document.getElementById('akun-av').outerHTML = avatar(session.name).replace('<span', '<span id="akun-av"');
         elPicScopeBar.hidden = !isPic;
@@ -2351,12 +2418,8 @@ body{background:var(--latar)}
       elPicOnlyCheckbox.addEventListener('change', renderTasks);
 
       document.getElementById('btn-logout').addEventListener('click', function () {
-        if (realtimeChannel && db) { db.removeChannel(realtimeChannel); realtimeChannel = null; }
-        session = null;
-        saveSession(null);
-        document.getElementById('pic-select').value = '';
-        elPassword.value = '';
-        showView('login');
+        if (db) db.auth.signOut({ scope: 'local' }).catch(function () {});
+        keluar();
       });
 
       // =========================================================
@@ -2508,12 +2571,16 @@ body{background:var(--latar)}
         editingDocs.forEach(function (doc, idx) {
           var li = document.createElement('li');
           li.className = 'flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant';
-          var labelHtml = (doc.url && /^https?:\/\//i.test(doc.url))
+          var jalur = jalurDokumen(doc);
+          var labelHtml = jalur
+            ? '<a href="#" class="font-body text-body-sm text-light-primary underline truncate">' + escapeHtml(doc.name) + '</a>'
+            : (doc.url && /^https?:\/\//i.test(doc.url))
             ? '<a href="' + escapeHtml(doc.url) + '" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-primary underline truncate">' + escapeHtml(doc.name) + '</a>'
             : '<span class="font-body text-body-sm text-light-on-surface truncate">' + escapeHtml(doc.name) + '</span>';
           li.innerHTML =
             '<div class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">description</span>' + labelHtml + '</div>' +
             '<button type="button" aria-label="Hapus dokumen" class="text-light-on-surface-variant hover:text-light-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+          if (jalur) li.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); bukaDokumen(doc); });
           li.querySelector('button').addEventListener('click', function () {
             editingDocs.splice(idx, 1);
             renderDrawerFiles();
@@ -2905,8 +2972,34 @@ body{background:var(--latar)}
 
       // Init
       loadPicDirectory();
-      if (session && db) enterList();
-      else showView('login');
+      (async function () {
+        if (!db) { showView('login'); return; }
+        var simpanan = session;
+        session = null;
+        if (simpanan) viewLogin.hidden = true; // supaya halaman masuk tidak berkedip
+        else showView('login');
+        var masuk = null;
+        try { masuk = (await db.auth.getSession()).data.session; } catch (e) {}
+        if (!masuk || (masuk.user.user_metadata || {}).wajib_ganti) {
+          if (masuk) await db.auth.signOut({ scope: 'local' });
+          saveSession(null);
+          if (!session) showView('login');
+        } else {
+          var profil = simpanan;
+          try {
+            profil = await profilSaya(masuk.user);
+            if (!profil) await db.auth.signOut({ scope: 'local' });
+          } catch (e) { /* tidak ada sinyal: pakai simpanan, isinya tetap dijaga database */ }
+          session = profil;
+          saveSession(session);
+          if (session) enterList();
+          else keluar('Akun ini sudah tidak aktif. Hubungi Admin Monitoring.');
+        }
+        // Keluar dari tab lain, atau sesinya diakhiri karena password diatur ulang
+        db.auth.onAuthStateChange(function (kejadian) {
+          if (kejadian === 'SIGNED_OUT' && session) setTimeout(function () { if (session) keluar('Sesi Anda sudah berakhir. Silakan masuk lagi.'); }, 0);
+        });
+      })();
     })();
   </script>
 </body>
